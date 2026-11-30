@@ -1,7 +1,7 @@
-/* ==========================================
+/* =====================================================
    HERNÁNDEZ & ROMERO
-   MAIN JAVASCRIPT
-========================================== */
+   RESPONSIVE INTERACTIONS
+===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -10,68 +10,185 @@ document.addEventListener("DOMContentLoaded", () => {
     const navigation = document.getElementById("navigation");
     const currentYear = document.getElementById("currentYear");
 
-    // COPYRIGHT YEAR
-    currentYear.textContent = new Date().getFullYear();
+    const mobileQuery = window.matchMedia("(max-width: 650px)");
 
-    // HEADER SCROLL EFFECT
+    /* COPYRIGHT */
+
+    if (currentYear) {
+        currentYear.textContent = new Date().getFullYear();
+    }
+
+    /* HEADER SCROLL */
+
+    let ticking = false;
+
     function updateHeader() {
+        if (!header) return;
+
         if (window.scrollY > 40) {
             header.classList.add("scrolled");
         } else {
             header.classList.remove("scrolled");
         }
+
+        ticking = false;
     }
 
-    window.addEventListener("scroll", updateHeader, {
-        passive: true
-    });
+    window.addEventListener("scroll", () => {
+        if (!ticking) {
+            window.requestAnimationFrame(updateHeader);
+            ticking = true;
+        }
+    }, { passive: true });
 
     updateHeader();
 
-    // MOBILE MENU
-    function closeMenu() {
+    /* MOBILE NAVIGATION */
+
+    function openMenu() {
+        if (!navigation || !menuToggle) return;
+
+        navigation.classList.add("open");
+        menuToggle.classList.add("active");
+
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuToggle.setAttribute("aria-label", "Cerrar menú");
+
+        document.body.classList.add("menu-open");
+
+        const firstLink = navigation.querySelector("a");
+
+        if (firstLink) {
+            firstLink.focus();
+        }
+    }
+
+    function closeMenu(returnFocus = false) {
+        if (!navigation || !menuToggle) return;
+
         navigation.classList.remove("open");
         menuToggle.classList.remove("active");
 
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Abrir menú");
 
-        document.body.style.overflow = "";
+        document.body.classList.remove("menu-open");
+
+        if (returnFocus && mobileQuery.matches) {
+            menuToggle.focus();
+        }
     }
 
-    menuToggle.addEventListener("click", () => {
+    if (menuToggle && navigation) {
 
-        const isOpen = navigation.classList.toggle("open");
+        menuToggle.addEventListener("click", () => {
 
-        menuToggle.classList.toggle("active", isOpen);
+            const isOpen =
+                navigation.classList.contains("open");
 
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-        menuToggle.setAttribute(
-            "aria-label",
-            isOpen ? "Cerrar menú" : "Abrir menú"
-        );
+            if (isOpen) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
 
-        document.body.style.overflow = isOpen ? "hidden" : "";
+        });
 
-    });
+        /* CLOSE AFTER SELECTING A SECTION */
 
-    // CLOSE MENU WHEN CLICKING A LINK
-    navigation.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", closeMenu);
-    });
+        navigation.querySelectorAll("a").forEach(link => {
 
-    // CLOSE MENU WITH ESCAPE
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape") {
-            closeMenu();
+            link.addEventListener("click", () => {
+                closeMenu();
+            });
+
+        });
+
+        /* ESCAPE KEY */
+
+        document.addEventListener("keydown", event => {
+
+            if (
+                event.key === "Escape" &&
+                navigation.classList.contains("open")
+            ) {
+                closeMenu(true);
+            }
+
+        });
+
+        /* KEEP FOCUS INSIDE OPEN MOBILE MENU */
+
+        document.addEventListener("keydown", event => {
+
+            if (
+                event.key !== "Tab" ||
+                !navigation.classList.contains("open") ||
+                !mobileQuery.matches
+            ) {
+                return;
+            }
+
+            const focusable = [
+                ...navigation.querySelectorAll("a")
+            ];
+
+            if (!focusable.length) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            }
+
+            if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+
+        });
+
+        /* CLOSE WHEN CHANGING SCREEN SIZE */
+
+        function handleBreakpoint() {
+            if (!mobileQuery.matches) {
+                closeMenu();
+            }
         }
-    });
 
-    // CLOSE MENU WHEN RESIZING TO DESKTOP
-    window.addEventListener("resize", () => {
-        if (window.innerWidth > 650) {
+        mobileQuery.addEventListener("change", handleBreakpoint);
+
+        /* CLOSE WHEN ROTATING DEVICE */
+
+        window.addEventListener("orientationchange", () => {
             closeMenu();
-        }
+        });
+
+    }
+
+    /* PREVENT EMPTY ANCHOR BEHAVIOR */
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+        link.addEventListener("click", event => {
+
+            const targetId = link.getAttribute("href");
+
+            if (!targetId || targetId === "#") {
+                event.preventDefault();
+                return;
+            }
+
+            const target = document.querySelector(targetId);
+
+            if (!target) {
+                event.preventDefault();
+            }
+
+        });
+
     });
 
 });
