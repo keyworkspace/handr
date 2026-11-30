@@ -1,314 +1,365 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta charset="UTF-8">
 
-    <meta name="theme-color" content="#171715">
-    <meta name="color-scheme" content="light">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
 
-    <title>Hernández & Romero | H&R</title>
+  <meta name="theme-color" content="#f7f5f0">
 
-    <meta name="description" content="Hernández & Romero. Una identidad de moda construida sobre el diseño, la expresión y la elegancia.">
+  <title>Hernández & Romero | Una firma, una identidad</title>
 
-    <meta property="og:title" content="Hernández & Romero | H&R">
-    <meta property="og:description" content="Una identidad. Una visión. Una firma.">
-    <meta property="og:type" content="website">
+  <meta
+    name="description"
+    content="Hernández & Romero. Una firma de moda con identidad propia. Descubre nuestras colecciones, novedades y propuestas."
+  >
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta
+    name="keywords"
+    content="Hernández & Romero, H&R, moda, ropa, El Salvador, colecciones"
+  >
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="author" content="Hernández & Romero">
 
-    <link rel="stylesheet" href="css/styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hernández & Romero">
+  <meta
+    property="og:description"
+    content="Una firma. Una identidad. Una manera propia de vestir."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script src="layouts/layouts.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 
 <body>
 
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <!-- HEADER COMPARTIDO -->
+  <div data-layout="header"></div>
 
-    <!-- HEADER -->
-    <header class="header" id="header">
 
-        <a href="#inicio" class="brand" aria-label="Hernández y Romero, inicio">
-            <span class="brand-monogram">H&R</span>
-            <span class="brand-name">HERNÁNDEZ & ROMERO</span>
+  <main id="contenido">
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2200&q=85"
+          alt="Editorial de moda y estilo contemporáneo"
+          fetchpriority="high"
+        >
+      </div>
+
+      <div class="hero-content">
+
+        <span class="hero-eyebrow">
+          HERNÁNDEZ & ROMERO
+        </span>
+
+        <h1>
+          Una firma.<br>
+          Una identidad.
+        </h1>
+
+        <p>
+          Una manera propia de vestir.
+        </p>
+
+        <a href="catalogo.html" class="hero-button">
+          DESCUBRIR COLECCIÓN
         </a>
 
-        <button
-            class="menu-toggle"
-            id="menuToggle"
-            type="button"
-            aria-label="Abrir menú"
-            aria-expanded="false"
-            aria-controls="navigation"
+      </div>
+
+      <div class="hero-index">
+        EL SALVADOR · H&R
+      </div>
+
+    </section>
+
+
+    <!-- INTRODUCCIÓN DE LA FIRMA -->
+    <section class="section-padding introduction" id="nosotros">
+
+      <div class="section-heading">
+        <span class="section-label">01 — NUESTRA IDENTIDAD</span>
+
+        <h2>
+          Más que prendas,<br>
+          una expresión personal.
+        </h2>
+      </div>
+
+      <div class="introduction-content">
+
+        <p>
+          Hernández & Romero nace de una visión:
+          construir una firma con carácter, personalidad
+          y una identidad reconocible.
+        </p>
+
+        <p>
+          Creemos que la moda es una forma de expresión.
+          Cada elección, cada detalle y cada combinación
+          cuentan una historia.
+        </p>
+
+        <a href="sobre-nosotros.html" class="text-link">
+          CONOCE NUESTRA HISTORIA
+          <span aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- COLECCIONES -->
+    <section class="section-padding collections" id="colecciones">
+
+      <div class="section-heading collection-heading">
+
+        <div>
+          <span class="section-label">02 — H&R COLLECTIONS</span>
+
+          <h2>
+            Explora nuestro universo.
+          </h2>
+        </div>
+
+        <a href="catalogo.html" class="text-link">
+          VER CATÁLOGO COMPLETO
+          <span aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+
+
+      <div class="collection-grid">
+
+        <!-- APPAREL -->
+        <article class="collection-card">
+
+          <a href="catalogo.html#apparel">
+
+            <div class="collection-image">
+              <img
+                src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85"
+                alt="Propuesta de prendas y vestuario"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="collection-info">
+              <span>01 / APPAREL</span>
+              <h3>Prendas</h3>
+              <p>
+                Una selección para expresar tu estilo.
+              </p>
+              <span class="collection-arrow" aria-hidden="true">↗</span>
+            </div>
+
+          </a>
+
+        </article>
+
+
+        <!-- ACCESSORIES -->
+        <article class="collection-card">
+
+          <a href="catalogo.html#accessories">
+
+            <div class="collection-image">
+              <img
+                src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85"
+                alt="Complementos y accesorios de moda"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="collection-info">
+              <span>02 / ACCESSORIES</span>
+              <h3>Accesorios</h3>
+              <p>
+                Los detalles también construyen identidad.
+              </p>
+              <span class="collection-arrow" aria-hidden="true">↗</span>
+            </div>
+
+          </a>
+
+        </article>
+
+
+        <!-- STUDIO -->
+        <article class="collection-card">
+
+          <a href="catalogo.html#studio">
+
+            <div class="collection-image">
+              <img
+                src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85"
+                alt="Inspiración editorial de moda"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="collection-info">
+              <span>03 / STUDIO</span>
+              <h3>Studio</h3>
+              <p>
+                El espacio creativo de Hernández & Romero.
+              </p>
+              <span class="collection-arrow" aria-hidden="true">↗</span>
+            </div>
+
+          </a>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- FILOSOFÍA -->
+    <section class="section-padding philosophy" id="filosofia">
+
+      <div class="philosophy-image">
+        <img
+          src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=85"
+          alt="Inspiración de estilo y diseño"
+          loading="lazy"
         >
-            <span></span>
-            <span></span>
-        </button>
+      </div>
 
-        <nav class="navigation" id="navigation" aria-label="Navegación principal">
-            <a href="#inicio">Inicio</a>
-            <a href="#nosotros">La firma</a>
-            <a href="#colecciones">Colecciones</a>
-            <a href="#filosofia">Filosofía</a>
-            <a href="#contacto" class="nav-contact">Contacto</a>
-        </nav>
+      <div class="philosophy-content">
 
-    </header>
+        <span class="section-label">
+          03 — NUESTRA FILOSOFÍA
+        </span>
 
-    <main id="contenido">
+        <h2>
+          El estilo no se impone.<br>
+          Se construye.
+        </h2>
 
-        <!-- HERO -->
-        <section class="hero" id="inicio">
+        <p>
+          Nuestra visión es ofrecer propuestas que permitan
+          a cada persona encontrar y expresar su propia
+          identidad a través de la moda.
+        </p>
 
-            <div class="hero-image" aria-hidden="true"></div>
-            <div class="hero-overlay" aria-hidden="true"></div>
+        <a href="sobre-nosotros.html" class="text-link">
+          DESCUBRIR H&R
+          <span aria-hidden="true">↗</span>
+        </a>
 
-            <div class="hero-content">
-                <span class="eyebrow">HERNÁNDEZ & ROMERO PRESENTS</span>
+      </div>
 
-                <h1>
-                    Elegancia que<br>
-                    trasciende el tiempo.
-                </h1>
+    </section>
 
-                <p>
-                    Una expresión de identidad, diseño y personalidad.
-                    El comienzo de una nueva forma de vestir.
-                </p>
 
-                <a href="#nosotros" class="button button-light">
-                    DESCUBRIR LA FIRMA
-                    <span aria-hidden="true">↗</span>
-                </a>
-            </div>
+    <!-- STATEMENT -->
+    <section class="statement">
 
-            <div class="hero-bottom">
-                <span>EST. 2027</span>
-                <span>EL SALVADOR</span>
-                <span>H&R — FASHION HOUSE</span>
-            </div>
+      <span class="statement-label">
+        HERNÁNDEZ & ROMERO
+      </span>
 
-            <a href="#nosotros" class="scroll-indicator" aria-label="Desplazarse hacia abajo">
-                <span></span>
-            </a>
+      <h2>
+        DEFINE TU ESTILO.<br>
+        EXPRESA TU IDENTIDAD.
+      </h2>
 
-        </section>
+      <span class="statement-signature">
+        H&R
+      </span>
 
-        <!-- INTRODUCTION -->
-        <section class="introduction section-padding" id="nosotros">
+    </section>
 
-            <div class="section-label">
-                <span>01 / LA FIRMA</span>
-                <span>HERNÁNDEZ & ROMERO</span>
-            </div>
 
-            <div class="intro-content">
+    <!-- NOVEDADES -->
+    <section class="section-padding news-preview">
 
-                <span class="eyebrow">MORE THAN FASHION</span>
+      <div class="section-heading">
 
-                <h2>
-                    No se trata solamente<br>
-                    de vestir. Se trata de<br>
-                    <em>representar quién eres.</em>
-                </h2>
+        <div>
+          <span class="section-label">04 — JOURNAL</span>
 
-                <p>
-                    Hernández & Romero nace de una visión compartida:
-                    construir una identidad que trascienda las tendencias
-                    y encuentre su expresión en cada detalle.
-                </p>
-
-                <span class="signature">H&R</span>
-
-            </div>
-
-        </section>
-
-        <!-- COLLECTIONS -->
-        <section class="collections section-padding" id="colecciones">
-
-            <div class="section-label">
-                <span>02 / EXPLORAR</span>
-                <span>OUR WORLD</span>
-            </div>
-
-            <div class="section-heading">
-
-                <div>
-                    <span class="eyebrow">THE H&R UNIVERSE</span>
-                    <h2>Un universo<br><em>por descubrir.</em></h2>
-                </div>
-
-                <p>
-                    Diferentes expresiones de estilo.
-                    Una misma identidad.
-                </p>
-
-            </div>
-
-            <div class="collection-grid">
-
-                <article class="collection-card collection-large">
-
-                    <div class="collection-image image-one" role="img" aria-label="Editorial de moda y prendas contemporáneas"></div>
-
-                    <div class="collection-info">
-                        <span>01 — APPAREL</span>
-                        <h3>Apparel</h3>
-                        <p>La esencia de nuestra identidad.</p>
-                    </div>
-
-                </article>
-
-                <article class="collection-card">
-
-                    <div class="collection-image image-two" role="img" aria-label="Selección editorial de accesorios y prendas"></div>
-
-                    <div class="collection-info">
-                        <span>02 — ACCESSORIES</span>
-                        <h3>Accessories</h3>
-                        <p>Los detalles definen el estilo.</p>
-                    </div>
-
-                </article>
-
-                <article class="collection-card">
-
-                    <div class="collection-image image-three" role="img" aria-label="Fotografía de moda contemporánea"></div>
-
-                    <div class="collection-info">
-                        <span>03 — STUDIO</span>
-                        <h3>Studio</h3>
-                        <p>Creatividad sin limitaciones.</p>
-                    </div>
-
-                </article>
-
-            </div>
-
-            <p class="collection-note">
-                LAS LÍNEAS PRESENTADAS REPRESENTAN EL UNIVERSO CREATIVO DE H&R.
-            </p>
-
-        </section>
-
-        <!-- PHILOSOPHY -->
-        <section class="philosophy" id="filosofia">
-
-            <div class="philosophy-image" role="img" aria-label="Fotografía editorial de moda"></div>
-
-            <div class="philosophy-content">
-
-                <span class="eyebrow">03 / OUR PHILOSOPHY</span>
-
-                <h2>
-                    La moda cambia.<br>
-                    La identidad<br>
-                    <em>permanece.</em>
-                </h2>
-
-                <p>
-                    Creemos en la autenticidad, la libertad de expresión
-                    y el valor de los detalles. Nuestra visión es crear
-                    una marca donde cada persona pueda encontrar una
-                    manera propia de expresarse.
-                </p>
-
-                <div class="philosophy-signature">
-                    <span>HERNÁNDEZ & ROMERO</span>
-                    <strong>H&R</strong>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- BRAND STATEMENT -->
-        <section class="statement">
-
-            <span class="eyebrow">HERNÁNDEZ & ROMERO</span>
-
-            <h2>
-                YOUR STYLE.<br>
-                YOUR IDENTITY.
-            </h2>
-
-            <span class="statement-mark">H&R</span>
-
-        </section>
-
-        <!-- CONTACT -->
-        <section class="contact section-padding" id="contacto">
-
-            <div class="section-label">
-                <span>04 / CONNECT</span>
-                <span>GET IN TOUCH</span>
-            </div>
-
-            <div class="contact-content">
-
-                <span class="eyebrow">BE PART OF OUR WORLD</span>
-
-                <h2>
-                    El comienzo<br>
-                    de algo <em>distinto.</em>
-                </h2>
-
-                <p>
-                    Conoce nuestra identidad, descubre nuestras novedades
-                    y acompáñanos en este recorrido.
-                </p>
-
-                <a
-                    href="https://www.instagram.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="button button-dark"
-                >
-                    SÍGUENOS EN INSTAGRAM
-                    <span aria-hidden="true">↗</span>
-                </a>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-
-        <div class="footer-main">
-
-            <div class="footer-brand">
-                <span class="footer-monogram">H&R</span>
-                <span>HERNÁNDEZ & ROMERO</span>
-            </div>
-
-            <div class="footer-description">
-                Una identidad. Una visión. Una firma.
-            </div>
-
-            <nav class="footer-links" aria-label="Navegación del pie de página">
-                <a href="#inicio">Inicio</a>
-                <a href="#nosotros">La firma</a>
-                <a href="#colecciones">Colecciones</a>
-                <a href="#contacto">Contacto</a>
-            </nav>
-
+          <h2>
+            Lo que sucede en H&R.
+          </h2>
         </div>
 
-        <div class="footer-bottom">
-            <span>© <span id="currentYear"></span> HERNÁNDEZ & ROMERO.</span>
-            <span>EL SALVADOR</span>
-            <span>ALL RIGHTS RESERVED.</span>
-        </div>
+        <a href="novedades.html" class="text-link">
+          TODAS LAS NOVEDADES
+          <span aria-hidden="true">↗</span>
+        </a>
 
-    </footer>
+      </div>
 
-    <script src="js/main.js"></script>
+      <div class="news-preview-content">
+
+        <p>
+          Descubre nuestros lanzamientos, novedades,
+          propuestas y próximos acontecimientos.
+        </p>
+
+        <a href="novedades.html" class="text-link">
+          EXPLORAR NOVEDADES
+          <span aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTACTO -->
+    <section class="section-padding contact" id="contacto">
+
+      <span class="section-label">
+        05 — CONNECT WITH H&R
+      </span>
+
+      <h2>
+        Conectemos.
+      </h2>
+
+      <p>
+        ¿Tienes alguna consulta sobre nuestras propuestas,
+        colecciones o pedidos?
+      </p>
+
+      <a href="tienda.html" class="contact-button">
+        CONSULTAR Y REALIZAR PEDIDOS
+        <span aria-hidden="true">↗</span>
+      </a>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER COMPARTIDO -->
+  <div data-layout="footer"></div>
+
 
 </body>
 </html>
