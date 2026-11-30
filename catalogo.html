@@ -1,16 +1,18 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f2eb">
+  <meta name="theme-color" content="#f3f0e9">
   <title>Catálogo | Hernández & Romero</title>
   <meta name="description" content="Explora las propuestas de estilo de Hernández & Romero.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/pages.css">
 </head>
 <body data-page="catalogo">
+  <!-- TODO: reemplaza 50300000000 por el número real de WhatsApp en TODOS los enlaces -->
   <div data-layout="header"></div>
 
   <main id="main-content">
@@ -35,7 +37,10 @@
       </div>
 
       <div class="product-grid">
-        <article class="product-card" data-category="ropa">
+        <a class="product-card" data-category="ropa"
+           href="https://wa.me/50300000000?text=Hola%2C%20me%20interesa%3A%20Prendas%20esenciales"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Consultar Prendas esenciales por WhatsApp">
           <div class="product-image">
             <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85"
               alt="Propuesta de vestuario de estilo contemporáneo" loading="lazy">
@@ -46,9 +51,12 @@
               <p>Ropa · Colección de referencia</p>
             </div>
           </div>
-        </article>
+        </a>
 
-        <article class="product-card" data-category="ropa">
+        <a class="product-card" data-category="ropa"
+           href="https://wa.me/50300000000?text=Hola%2C%20me%20interesa%3A%20Estilo%20urbano"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Consultar Estilo urbano por WhatsApp">
           <div class="product-image">
             <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85"
               alt="Selección de moda y vestuario" loading="lazy">
@@ -59,9 +67,12 @@
               <p>Ropa · Colección de referencia</p>
             </div>
           </div>
-        </article>
+        </a>
 
-        <article class="product-card" data-category="accesorios">
+        <a class="product-card" data-category="accesorios"
+           href="https://wa.me/50300000000?text=Hola%2C%20me%20interesa%3A%20Complementos"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Consultar Complementos por WhatsApp">
           <div class="product-image">
             <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=85"
               alt="Complementos de moda" loading="lazy">
@@ -72,9 +83,12 @@
               <p>Accesorios · Colección de referencia</p>
             </div>
           </div>
-        </article>
+        </a>
 
-        <article class="product-card" data-category="accesorios">
+        <a class="product-card" data-category="accesorios"
+           href="https://wa.me/50300000000?text=Hola%2C%20me%20interesa%3A%20Detalles"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Consultar Detalles por WhatsApp">
           <div class="product-image">
             <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85"
               alt="Accesorio de estilo minimalista" loading="lazy">
@@ -85,9 +99,12 @@
               <p>Accesorios · Colección de referencia</p>
             </div>
           </div>
-        </article>
+        </a>
 
-        <article class="product-card" data-category="otros">
+        <a class="product-card" data-category="otros"
+           href="https://wa.me/50300000000?text=Hola%2C%20me%20interesa%3A%20Selecci%C3%B3n%20especial"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Consultar Selección especial por WhatsApp">
           <div class="product-image">
             <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85"
               alt="Inspiración de colección de moda" loading="lazy">
@@ -98,9 +115,12 @@
               <p>Especial · Colección de referencia</p>
             </div>
           </div>
-        </article>
+        </a>
 
-        <article class="product-card" data-category="ropa">
+        <a class="product-card" data-category="ropa"
+           href="https://wa.me/50300000000?text=Hola%2C%20me%20interesa%3A%20Nuevas%20propuestas"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Consultar Nuevas propuestas por WhatsApp">
           <div class="product-image">
             <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=900&q=85"
               alt="Prenda de moda contemporánea" loading="lazy">
@@ -111,7 +131,7 @@
               <p>Ropa · Colección de referencia</p>
             </div>
           </div>
-        </article>
+        </a>
       </div>
 
       <div class="empty-state" id="catalog-empty" hidden>
