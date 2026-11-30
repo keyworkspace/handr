@@ -1,9 +1,4 @@
-/* ==========================================================
-   HERNÁNDEZ & ROMERO — HOJA DE ESTILOS ÚNICA
-   Inicio + Catálogo + Sobre nosotros + Sedes + Tienda + Legal + Novedades
-   ========================================================== */
-
-/* PARTE I — DISEÑO ORIGINAL DE INICIO */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 /* =====================================================
    HERNÁNDEZ & ROMERO
@@ -22,7 +17,7 @@
     --gray: #a6a39b;
     --gold: #b5a17d;
 
-    --serif: "Cormorant Garamond", Georgia, serif;
+    --serif: "Bodoni Moda", "Times New Roman", serif;
     --sans: "DM Sans", Arial, sans-serif;
 
     --page-padding: clamp(20px, 7vw, 110px);
@@ -1471,7 +1466,8 @@ a:focus-visible {
    END OF STYLESHEET
 ===================================================== */
 
-/* PARTE II — SISTEMA VISUAL MULTIPÁGINA */
+/* PARTE II — PÁGINAS INTERIORES */
+
 
 /* ==========================================================
    HERNÁNDEZ & ROMERO
@@ -1482,23 +1478,23 @@ a:focus-visible {
    ---------------------------------------------------------- */
 
 :root {
-  --hr-bg: #f5f2eb;
-  --hr-bg-soft: #ebe6dc;
-  --hr-bg-dark: #171714;
-  --hr-bg-card: #eeebe4;
+  --hr-bg: #f3f0e9;
+  --hr-bg-soft: #e9e5dc;
+  --hr-bg-dark: #171715;
+  --hr-bg-card: #e9e5dc;
 
-  --hr-text: #24231f;
-  --hr-text-light: #f5f2eb;
-  --hr-muted: #77736b;
-  --hr-muted-light: #b9b4a9;
+  --hr-text: #171715;
+  --hr-text-light: #f3f0e9;
+  --hr-muted: #77746d;
+  --hr-muted-light: #a6a39b;
 
-  --hr-gold: #a68a5d;
-  --hr-gold-light: #c6ae84;
+  --hr-gold: #b5a17d;
+  --hr-gold-light: #b5a17d;
 
   --hr-border: rgba(36, 35, 31, .14);
   --hr-border-light: rgba(255, 255, 255, .16);
 
-  --hr-serif: "Cormorant Garamond", Georgia, serif;
+  --hr-serif: "Bodoni Moda", "Times New Roman", serif;
   --hr-sans: "DM Sans", Arial, sans-serif;
 
   --hr-container: 1380px;
@@ -2626,91 +2622,255 @@ section {
 }
 
 /* ==========================================================
-   HERNÁNDEZ & ROMERO
-   INTEGRACIÓN FINAL — HOME + SISTEMA MULTIPÁGINA
-   Este bloque armoniza las reglas compartidas de ambos diseños.
-========================================================== */
+   H&R — IDENTIDAD TIPOGRÁFICA Y AJUSTE DEL LAYOUT COMPARTIDO
+   Wordmark editorial inspirado en la estética Didone de Dior
+   ========================================================== */
 
-/* El hero conserva el tratamiento claro del texto sobre fotografía. */
-.hero .eyebrow {
-    color: rgba(255, 255, 255, .82);
+:root {
+  --serif: "Bodoni Moda", "Times New Roman", serif;
+  --hr-serif: "Bodoni Moda", "Times New Roman", serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --hr-sans: "DM Sans", Arial, sans-serif;
+
+  /* Paleta original H&R */
+  --black: #171715;
+  --dark: #22221f;
+  --cream: #f3f0e9;
+  --cream-dark: #e9e5dc;
+  --white: #ffffff;
+  --gray: #a6a39b;
+  --gold: #b5a17d;
+
+  --hr-bg: #f3f0e9;
+  --hr-bg-soft: #e9e5dc;
+  --hr-bg-dark: #171715;
+  --hr-bg-card: #e9e5dc;
+  --hr-text: #171715;
+  --hr-text-light: #f3f0e9;
+  --hr-muted: #77746d;
+  --hr-muted-light: #a6a39b;
+  --hr-gold: #b5a17d;
+  --hr-gold-light: #b5a17d;
 }
 
-/* La sección de colecciones conserva su composición editorial original. */
-.collections .section-heading {
-    margin-block: clamp(50px, 7vw, 85px) 55px;
+/* La marca del header se controla únicamente desde sus clases BEM. */
+.site-header {
+  background: rgba(243, 240, 233, .97);
+  border-bottom: 1px solid rgba(23, 23, 21, .12);
 }
 
-.collections .section-heading h2 {
-    margin-block: 30px 0;
+.site-header.is-scrolled {
+  background: rgba(243, 240, 233, .99);
+  box-shadow: 0 7px 28px rgba(23, 23, 21, .055);
 }
 
-/* Evita que los elementos del sistema multipágina desborden en móvil. */
-.page-shell,
-.site-header__inner,
-.site-footer__main,
-.site-footer__bottom,
-.product-grid,
-.story-grid,
-.news-grid,
-.values-grid {
-    min-width: 0;
+.site-header__inner {
+  width: min(92%, 1500px);
+  min-height: 88px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(18px, 3vw, 42px);
 }
 
-.product-card,
-.news-card,
-.value-card,
-.footer-column {
-    overflow-wrap: anywhere;
+.site-header .brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 0;
+  gap: 0;
+  color: var(--black);
+  text-decoration: none;
 }
 
-/* Enlaces y controles conservan un estado visible de teclado. */
-.primary-nav a:focus-visible,
-.catalog-filters button:focus-visible,
-.whatsapp-link:focus-visible,
-.text-link:focus-visible {
-    outline: 2px solid var(--hr-gold);
-    outline-offset: 4px;
+.site-header .brand__monogram {
+  display: block;
+  margin: 0;
+  color: var(--black);
+  font-family: var(--serif);
+  font-size: clamp(39px, 3.2vw, 46px);
+  font-weight: 500;
+  font-style: normal;
+  line-height: .82;
+  letter-spacing: -2.8px;
+  white-space: nowrap;
 }
 
-/* La navegación activa no depende exclusivamente del hover. */
-.primary-nav a[aria-current="page"] {
-    color: var(--hr-gold);
+.site-header .brand__monogram span {
+  padding-inline: 1px;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
 }
 
-/* Protección para imágenes y fondos en pantallas pequeñas. */
-.product-image img,
-.story-image,
-.news-card img {
-    display: block;
-    max-width: 100%;
+.site-header .brand__name {
+  display: block;
+  margin: 9px 0 0;
+  color: var(--black);
+  font-family: var(--sans);
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 1.75px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
-/* Ajustes de composición para el footer multipágina. */
-.site-footer .brand {
-    width: fit-content;
+.site-header .primary-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(14px, 2.1vw, 32px);
+}
+
+.site-header .primary-nav a {
+  color: var(--black);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .8px;
+  text-decoration: none;
+}
+
+.site-header .primary-nav a:hover,
+.site-header .primary-nav a[aria-current="page"] {
+  color: var(--black);
+}
+
+.site-header .primary-nav a:not(.nav-store)::after {
+  background: var(--gold);
+}
+
+.site-header .primary-nav .nav-store {
+  border-color: var(--black);
+  color: var(--black);
+}
+
+.site-header .primary-nav .nav-store:hover,
+.site-header .primary-nav .nav-store[aria-current="page"] {
+  background: var(--black);
+  border-color: var(--black);
+  color: var(--cream);
+}
+
+.site-header .nav-toggle {
+  border-color: rgba(23, 23, 21, .25);
+  background: transparent;
+}
+
+.site-header .nav-toggle span {
+  background: var(--black);
+}
+
+/* Footer: conserva el mismo wordmark sin heredar reglas globales .brand. */
+.site-footer {
+  background: var(--black);
+  color: var(--cream);
+}
+
+.site-footer .brand--footer {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.site-footer .brand--footer .brand__monogram {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: 49px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: .82;
+  letter-spacing: -3px;
+}
+
+.site-footer .brand--footer .brand__monogram span {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.site-footer .brand--footer .brand__name {
+  margin: 10px 0 0;
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 1.75px;
+  line-height: 1;
 }
 
 .site-footer .footer-brand p {
-    margin-bottom: 0;
+  color: var(--gray);
+  font-family: var(--serif);
+  font-size: 23px;
+  line-height: 1.35;
+}
+
+.site-footer .footer-column h2 {
+  color: var(--cream);
+  font-family: var(--sans);
+}
+
+.site-footer .footer-column a,
+.site-footer .footer-column span,
+.site-footer .site-footer__bottom {
+  font-family: var(--sans);
+}
+
+.site-footer .footer-column a:hover,
+.site-footer .site-footer__bottom a:hover {
+  color: var(--gold);
 }
 
 @media (max-width: 900px) {
-    .site-header {
-        position: sticky;
-    }
+  .site-header__inner {
+    min-height: 76px;
+  }
 
-    .site-footer__main {
-        align-items: start;
-    }
+  .site-header .brand__monogram {
+    font-size: 37px;
+  }
+
+  .site-header .brand__name {
+    font-size: 6.5px;
+    letter-spacing: 1.45px;
+  }
+
+  .site-header .primary-nav {
+    background: var(--cream);
+    border-top: 1px solid rgba(23, 23, 21, .1);
+  }
+
+  .site-header .primary-nav a {
+    font-size: 11px;
+  }
 }
 
 @media (max-width: 600px) {
-    .collections .section-heading {
-        margin-block: 55px 40px;
-    }
+  .site-header__inner {
+    width: 90%;
+    min-height: 72px;
+  }
 
-    .site-footer__main {
-        align-items: start;
-    }
+  .site-header .brand__monogram {
+    font-size: 34px;
+  }
+
+  .site-header .brand__name {
+    margin-top: 8px;
+    font-size: 6px;
+    letter-spacing: 1.2px;
+  }
+
+  .site-footer .brand--footer .brand__monogram {
+    font-size: 44px;
+  }
 }
