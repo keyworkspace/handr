@@ -3,161 +3,153 @@
   "use strict";
 
   const navigation = [
-    { label: "Inicio", href: "index.html" },
-    { label: "Catálogo", href: "catalogo.html" },
-    { label: "Sobre nosotros", href: "sobre-nosotros.html" },
-    { label: "Novedades", href: "novedades.html" },
-    { label: "Sedes", href: "sedes.html" }
+    { label: "Inicio", href: "index.html", key: "inicio" },
+    { label: "Catálogo", href: "catalogo.html", key: "catalogo" },
+    { label: "Sobre nosotros", href: "sobre-nosotros.html", key: "nosotros" },
+    { label: "Novedades", href: "novedades.html", key: "novedades" },
+    { label: "Sedes", href: "sedes.html", key: "sedes" }
   ];
 
-  const footerGroups = [
-    {
-      title: "Explorar",
-      links: [
-        { label: "Inicio", href: "index.html" },
-        { label: "Catálogo", href: "catalogo.html" },
-        { label: "Tienda en línea", href: "tienda.html" },
-        { label: "Novedades", href: "novedades.html" }
-      ]
-    },
-    {
-      title: "H&R",
-      links: [
-        { label: "Sobre nosotros", href: "sobre-nosotros.html" },
-        { label: "Nuestras sedes", href: "sedes.html" },
-        { label: "Contacto", href: "index.html#contacto" }
-      ]
-    },
-    {
-      title: "Información",
-      links: [
-        { label: "Información legal", href: "legal.html" },
-        { label: "Privacidad", href: "legal.html#privacidad" },
-        { label: "Términos y condiciones", href: "legal.html#terminos" }
-      ]
-    }
-  ];
+  const currentPage = document.body.dataset.page || "inicio";
 
-  function renderHeader() {
-    const links = navigation.map(item => `
-      <a href="${item.href}">${item.label}</a>
-    `).join("");
+  const header = `
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+    <header class="site-header" id="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="index.html" aria-label="Hernández y Romero, inicio">
+          <span class="brand__monogram">H<span>&</span>R</span>
+          <span class="brand__name">HERNÁNDEZ & ROMERO</span>
+        </a>
 
-    return `
-      <header class="header" id="header">
-        <div class="header-inner">
+        <button class="nav-toggle" type="button"
+          aria-label="Abrir menú" aria-expanded="false"
+          aria-controls="primary-navigation">
+          <span></span><span></span>
+        </button>
 
-          <a class="brand" href="index.html" aria-label="Hernández y Romero, inicio">
-            <span class="brand-monogram">H&R</span>
-            <span class="brand-name">HERNÁNDEZ & ROMERO</span>
-          </a>
-
-          <button
-            class="menu-toggle"
-            id="menuToggle"
-            type="button"
-            aria-label="Abrir menú de navegación"
-            aria-controls="navigation"
-            aria-expanded="false"
-          >
-            <span></span>
-            <span></span>
-          </button>
-
-          <nav
-            class="navigation"
-            id="navigation"
-            aria-label="Navegación principal"
-          >
-            ${links}
-
-            <a class="nav-store" href="tienda.html">
-              Tienda en línea
+        <nav class="primary-nav" id="primary-navigation"
+          aria-label="Navegación principal">
+          ${navigation.map(item => `
+            <a href="${item.href}"
+              ${currentPage === item.key ? 'aria-current="page"' : ""}>
+              ${item.label}
             </a>
-          </nav>
-
-        </div>
-      </header>
-    `;
-  }
-
-  function renderFooter() {
-    const groups = footerGroups.map(group => `
-      <div class="footer-column">
-        <h3>${group.title}</h3>
-        <ul>
-          ${group.links.map(link => `
-            <li>
-              <a href="${link.href}">${link.label}</a>
-            </li>
           `).join("")}
-        </ul>
+          <a class="nav-store" href="tienda.html"
+            ${currentPage === "tienda" ? 'aria-current="page"' : ""}>
+            Tienda <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
       </div>
-    `).join("");
+    </header>
+  `;
 
-    return `
-      <footer class="footer" id="footer">
-
-        <div class="footer-main">
-
-          <div class="footer-brand">
-            <a class="brand" href="index.html" aria-label="H&R, inicio">
-              <span class="brand-monogram">H&R</span>
-              <span class="brand-name">HERNÁNDEZ & ROMERO</span>
-            </a>
-
-            <p>
-              Una firma. Una identidad.
-              Una manera propia de vestir.
-            </p>
-          </div>
-
-          <div class="footer-links">
-            ${groups}
-          </div>
-
+  const footer = `
+    <footer class="site-footer">
+      <div class="site-footer__main">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="index.html">
+            <span class="brand__monogram">H<span>&</span>R</span>
+            <span class="brand__name">HERNÁNDEZ & ROMERO</span>
+          </a>
+          <p>Una expresión de estilo.<br>Una firma, múltiples formas de ser.</p>
         </div>
 
-        <div class="footer-bottom">
-          <p>
-            © <span id="currentYear"></span>
-            HERNÁNDEZ & ROMERO.
-            Todos los derechos reservados.
-          </p>
-
-          <span class="footer-location">
-            EL SALVADOR
-          </span>
+        <div class="footer-column">
+          <h2>Explorar</h2>
+          <a href="catalogo.html">Catálogo</a>
+          <a href="tienda.html">Tienda en línea</a>
+          <a href="sobre-nosotros.html">Sobre nosotros</a>
+          <a href="novedades.html">Novedades</a>
+          <a href="sedes.html">Sedes</a>
         </div>
 
-      </footer>
-    `;
+        <div class="footer-column">
+          <h2>Información</h2>
+          <a href="legal.html#terminos">Términos y condiciones</a>
+          <a href="legal.html#privacidad">Política de privacidad</a>
+          <a href="legal.html#compras">Política de compras</a>
+          <a href="legal.html#cambios">Cambios y devoluciones</a>
+        </div>
+
+        <div class="footer-column">
+          <h2>Contacto</h2>
+          <a href="tienda.html">Pedidos por WhatsApp</a>
+          <a href="sedes.html">Puntos de atención</a>
+          <span>El Salvador</span>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span>© <span data-current-year></span> HERNÁNDEZ & ROMERO</span>
+        <span>Todos los derechos reservados.</span>
+        <a href="legal.html">Información legal</a>
+      </div>
+    </footer>
+  `;
+
+  function mountLayouts() {
+    document.querySelectorAll('[data-layout="header"]')
+      .forEach(element => element.innerHTML = header);
+
+    document.querySelectorAll('[data-layout="footer"]')
+      .forEach(element => element.innerHTML = footer);
+
+    document.querySelectorAll("[data-current-year]")
+      .forEach(element => {
+        element.textContent = new Date().getFullYear();
+      });
+
+    initializeNavigation();
   }
 
-  function initializeLayouts() {
-    const headerContainer = document.querySelector(
-      '[data-layout="header"]'
-    );
+  function initializeNavigation() {
+    const toggle = document.querySelector(".nav-toggle");
+    const nav = document.querySelector(".primary-nav");
+    const siteHeader = document.querySelector(".site-header");
 
-    const footerContainer = document.querySelector(
-      '[data-layout="footer"]'
-    );
+    if (!toggle || !nav) return;
 
-    if (headerContainer) {
-      headerContainer.innerHTML = renderHeader();
+    function closeMenu() {
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Abrir menú");
+      nav.classList.remove("is-open");
+      document.body.classList.remove("menu-open");
     }
 
-    if (footerContainer) {
-      footerContainer.innerHTML = renderFooter();
-    }
+    toggle.addEventListener("click", () => {
+      const isOpen = toggle.getAttribute("aria-expanded") === "true";
 
-    const year = document.getElementById("currentYear");
+      toggle.setAttribute("aria-expanded", String(!isOpen));
+      toggle.setAttribute(
+        "aria-label",
+        isOpen ? "Abrir menú" : "Cerrar menú"
+      );
 
-    if (year) {
-      year.textContent = new Date().getFullYear();
-    }
+      nav.classList.toggle("is-open", !isOpen);
+      document.body.classList.toggle("menu-open", !isOpen);
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 900) closeMenu();
+    });
+
+    window.addEventListener("scroll", () => {
+      siteHeader?.classList.toggle("is-scrolled", window.scrollY > 30);
+    }, { passive: true });
   }
 
-  initializeLayouts();
-
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountLayouts);
+  } else {
+    mountLayouts();
+  }
 })();
