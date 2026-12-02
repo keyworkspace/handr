@@ -23,6 +23,8 @@
     .hr-home .home-copy{color:var(--home-muted);font-size:14px;line-height:1.85;letter-spacing:-.005em}
     .hr-home .home-button{display:inline-flex;align-items:center;justify-content:space-between;gap:32px;min-height:52px;padding:0 22px;border:1px solid var(--home-ink);background:var(--home-ink);color:#fff!important;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:background .25s,color .25s,transform .25s}
     .hr-home .home-button:hover{background:transparent;color:var(--home-ink)!important;transform:translateY(-2px)}
+    .hr-home .home-button::after{content:"";display:inline-block;flex:0 0 auto;width:7px;height:7px;border-top:1.3px solid currentColor;border-right:1.3px solid currentColor;transform:rotate(45deg);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+    .hr-home .home-button:hover::after{transform:rotate(45deg) translate(3px,0)}
     .hr-home .home-button--light{border-color:#fff;background:#fff;color:var(--home-ink)!important}
     .hr-home .home-button--light:hover{background:transparent;color:#fff!important}
     .hr-home .home-section{padding:clamp(76px,9vw,132px) 0}
@@ -32,8 +34,15 @@
 
     /* Hero */
     .hr-home .home-hero{position:relative;isolation:isolate;min-height:min(790px,calc(100svh - 90px));display:flex;align-items:center;overflow:hidden;background:#24231f;color:#fff}
-    .hr-home .home-hero:before{position:absolute;inset:0;z-index:-2;content:"";background:url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2200&q=88") center 38%/cover no-repeat;transform:scale(1.015)}
-    .hr-home .home-hero:after{position:absolute;inset:0;z-index:-1;content:"";background:linear-gradient(90deg,rgba(15,15,14,.82) 0%,rgba(15,15,14,.58) 48%,rgba(15,15,14,.12) 100%),linear-gradient(0deg,rgba(15,15,14,.38),transparent 55%)}
+    .hr-home .home-hero:after{position:absolute;inset:0;z-index:-1;content:"";pointer-events:none;background:linear-gradient(90deg,rgba(15,15,14,.82) 0%,rgba(15,15,14,.58) 48%,rgba(15,15,14,.12) 100%),linear-gradient(0deg,rgba(15,15,14,.38),transparent 55%)}
+
+    /* Carrusel infinito del hero */
+    .hr-home .hero-carousel{position:absolute;inset:0;z-index:-2;overflow:hidden}
+    .hr-home .hero-track{display:flex;height:100%;width:max-content;animation:hr-hero-marquee 75s linear infinite}
+    .hr-home .hero-slide{flex:0 0 auto;height:100%;aspect-ratio:3/4;overflow:hidden;position:relative;background:#2b2a26}
+    .hr-home .hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+    @keyframes hr-hero-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
     .hr-home .home-hero-inner{width:min(88%,1440px);margin:0 auto;padding:110px 0 130px}
     .hr-home .home-hero .home-kicker{color:#d4c3a5}
     .hr-home .home-hero h1{max-width:900px;margin:30px 0 24px;color:#fff;font-size:clamp(58px,9.2vw,128px)}
@@ -101,16 +110,18 @@
       .hr-home .home-editorial{grid-template-columns:1fr}
       .hr-home .home-editorial-image{min-height:520px;max-height:650px}
       .hr-home .home-editorial-content{padding:65px 7%}
+      .hr-home .hero-slide{aspect-ratio:auto;width:55vw}
     }
     @media(max-width:600px){
       .hr-home .home-wrap,.hr-home .home-hero-inner{width:88%}
       .hr-home .home-hero{min-height:740px;min-height:88svh}
-      .hr-home .home-hero:before{background-position:58% center}
       .hr-home .home-hero:after{background:linear-gradient(90deg,rgba(15,15,14,.78),rgba(15,15,14,.32)),linear-gradient(0deg,rgba(15,15,14,.5),transparent 75%)}
       .hr-home .home-hero-inner{padding:95px 0 120px}
       .hr-home .home-hero h1{font-size:clamp(54px,14vw,78px)}
       .hr-home .home-hero-copy{font-size:14px}
       .hr-home .home-hero-bottom{font-size:9px;letter-spacing:1px}
+      .hr-home .hero-slide{width:70vw}
+      .hr-home .hero-track{animation-duration:50s}
       .hr-home .home-section-head{display:block;margin:28px 0 32px}
       .hr-home .home-section-head p{margin-top:18px}
       .hr-home .home-category-grid{grid-template-columns:1fr;gap:30px}
@@ -123,7 +134,10 @@
       .hr-home .home-cta h2{font-size:clamp(46px,12vw,66px)}
       .hr-home .home-button{width:100%;max-width:340px}
     }
-    @media(prefers-reduced-motion:reduce){.hr-home *,.hr-home *:before,.hr-home *:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+    @media(prefers-reduced-motion:reduce){
+      .hr-home *,.hr-home *:before,.hr-home *:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
+      .hr-home .hero-track{animation:none!important;transform:none!important}
+    }
   </style>
 </head>
 <body data-page="inicio">
@@ -131,13 +145,26 @@
 
   <main id="main-content" class="hr-home">
     <section class="home-hero" aria-labelledby="home-title">
+      <div class="hero-carousel" aria-hidden="true">
+        <div class="hero-track">
+          <div class="hero-slide"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85" alt=""></div>
+          <div class="hero-slide"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85" alt=""></div>
+          <div class="hero-slide"><img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=1200&q=85" alt=""></div>
+          <div class="hero-slide"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85" alt=""></div>
+          <div class="hero-slide"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85" alt=""></div>
+          <div class="hero-slide"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85" alt=""></div>
+          <div class="hero-slide"><img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=1200&q=85" alt=""></div>
+          <div class="hero-slide"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85" alt=""></div>
+        </div>
+      </div>
+
       <div class="home-hero-inner">
         <span class="home-kicker">Hernández &amp; Romero · El Salvador</span>
         <h1 id="home-title" class="home-title">El estilo<br>se lleva <em>puesto.</em></h1>
         <p class="home-hero-copy">Prendas para expresar tu personalidad. Descubre ropa que acompaña tu día a día y encuentra nuevas formas de llevar tu estilo.</p>
         <div class="home-hero-actions">
-          <a class="home-button home-button--light" href="catalogo.html">Explorar catálogo <span aria-hidden="true">↗</span></a>
-          <a class="home-button" href="sobre-nosotros.html" style="background:transparent;border-color:rgba(255,255,255,.75);color:#fff!important">Conócenos <span aria-hidden="true">→</span></a>
+          <a class="home-button home-button--light" href="catalogo.html">Explorar catálogo</a>
+          <a class="home-button" href="sobre-nosotros.html" style="background:transparent;border-color:rgba(255,255,255,.75);color:#fff!important">Conócenos</a>
         </div>
       </div>
       <div class="home-hero-bottom"><span>Una firma, múltiples formas de ser.</span><span>Ropa · Estilo · Identidad</span></div>
@@ -163,17 +190,17 @@
           <a class="home-category" href="catalogo.html">
             <div class="home-category-image"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85" alt="Personas vistiendo diferentes prendas de moda" loading="lazy"></div>
             <div class="home-category-meta"><h3>Ropa casual</h3><span>01</span></div>
-            <span class="home-category-link">Ver prendas ↗</span>
+            <span class="home-category-link">Ver prendas</span>
           </a>
           <a class="home-category" href="catalogo.html">
             <div class="home-category-image"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85" alt="Selección de prendas de vestir organizadas" loading="lazy"></div>
             <div class="home-category-meta"><h3>Prendas esenciales</h3><span>02</span></div>
-            <span class="home-category-link">Ver prendas ↗</span>
+            <span class="home-category-link">Ver prendas</span>
           </a>
           <a class="home-category" href="catalogo.html">
             <div class="home-category-image"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85" alt="Look contemporáneo con prendas de vestir" loading="lazy"></div>
             <div class="home-category-meta"><h3>Estilo urbano</h3><span>03</span></div>
-            <span class="home-category-link">Ver prendas ↗</span>
+            <span class="home-category-link">Ver prendas</span>
           </a>
         </div>
         <p class="home-copy" style="margin-top:34px;font-size:12px">La disponibilidad de modelos, tallas y colores se confirma al consultar cada prenda.</p>
@@ -186,7 +213,7 @@
         <span class="home-kicker">La esencia H&amp;R</span>
         <h2 id="editorial-title" class="home-title">Una forma propia de <em>vestir.</em></h2>
         <p>No seguimos una sola manera de entender la moda. Nos interesa la versatilidad: prendas que puedan adaptarse a distintos momentos y que cada persona pueda hacer suyas.</p>
-        <a class="home-button home-button--light" href="sobre-nosotros.html">Conoce nuestra historia <span aria-hidden="true">↗</span></a>
+        <a class="home-button home-button--light" href="sobre-nosotros.html">Conoce nuestra historia</a>
       </div>
     </section>
 
@@ -217,7 +244,7 @@
           <article class="home-step"><span class="home-step-number">02</span><h3>Consulta</h3><p>Escríbenos para confirmar disponibilidad, talla, color y precio.</p></article>
           <article class="home-step"><span class="home-step-number">03</span><h3>Coordina</h3><p>Recibe la información para completar tu pedido directamente con nuestro equipo.</p></article>
         </div>
-        <div style="margin-top:36px"><a class="home-button" href="tienda.html">Cómo comprar <span aria-hidden="true">↗</span></a></div>
+        <div style="margin-top:36px"><a class="home-button" href="tienda.html">Cómo comprar</a></div>
       </div>
     </section>
 
@@ -226,7 +253,7 @@
         <span class="home-kicker">Hernández &amp; Romero</span>
         <h2 class="home-title">Tu estilo.<br><em>Tu elección.</em></h2>
         <p class="home-copy">Explora nuestro catálogo de ropa y encuentra prendas que conecten con tu manera de vestir.</p>
-        <a class="home-button" href="catalogo.html">Descubrir catálogo <span aria-hidden="true">↗</span></a>
+        <a class="home-button" href="catalogo.html">Descubrir catálogo</a>
       </div>
     </section>
   </main>
