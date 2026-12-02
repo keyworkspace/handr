@@ -5,11 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f0e9">
   <title>Sedes | H&R</title>
-  <meta name="description" content="Consulta los puntos de atención de Hernández & Romero en El Salvador.">
+  <meta name="description" content="Consulta el punto de atención y horarios de Hernández & Romero en El Salvador.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+
+  <!-- SEO: Google muestra los horarios en resultados de búsqueda -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ClothingStore",
+    "name": "Hernández & Romero",
+    "description": "Firma de moda en El Salvador. Ropa y accesorios con atención directa.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "SV"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 13.66513189731903,
+      "longitude": -88.20953299819386
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        "opens": "07:00",
+        "closes": "17:00"
+      }
+    ]
+  }
+  </script>
 
   <style>
     /* ===== SEDE CENTRAL ===== */
@@ -17,7 +44,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 2rem;
-      padding-bottom: clamp(70px, 9vw, 110px);
+      padding-bottom: clamp(55px, 7vw, 85px);
     }
     @media (min-width: 900px) {
       .sede-showcase {
@@ -54,7 +81,6 @@
       filter: grayscale(0) sepia(0) contrast(1) brightness(1);
     }
 
-    /* Viñeta cálida para integrar el mapa al fondo crema */
     .sede-map::after {
       content: "";
       position: absolute;
@@ -178,12 +204,164 @@
       margin-top: 2px;
     }
 
+    /* ===== HORARIOS ===== */
+    .sede-horario {
+      padding-bottom: clamp(70px, 9vw, 110px);
+    }
+
+    .sede-horario__header {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding-bottom: clamp(32px, 4.5vw, 48px);
+      margin-bottom: clamp(35px, 5vw, 55px);
+      border-bottom: 1px solid var(--hr-border);
+    }
+    @media (min-width: 760px) {
+      .sede-horario__header {
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        gap: 40px;
+      }
+    }
+
+    .sede-horario__title {
+      margin: 0;
+      color: var(--hr-text);
+      font-family: var(--serif);
+      font-size: clamp(38px, 5vw, 68px);
+      font-weight: 400;
+      letter-spacing: -1.6px;
+      line-height: 1;
+    }
+
+    .sede-horario__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border: 1px solid var(--hr-border);
+      color: var(--hr-text);
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      line-height: 1;
+      text-transform: uppercase;
+      justify-self: start;
+      align-self: end;
+    }
+    .sede-horario__badge::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--hr-gold);
+    }
+
+    .sede-horario__display {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin-bottom: clamp(38px, 5vw, 58px);
+    }
+    @media (min-width: 760px) {
+      .sede-horario__display {
+        grid-template-columns: 260px 1fr;
+        align-items: end;
+        gap: clamp(30px, 5vw, 60px);
+      }
+    }
+
+    .sede-horario__day-label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--hr-gold);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .sede-horario__day-note {
+      display: block;
+      max-width: 240px;
+      color: var(--hr-muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .sede-horario__time {
+      font-family: var(--serif);
+      font-size: clamp(40px, 8.5vw, 116px);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      line-height: 0.95;
+      color: var(--hr-text);
+      margin: 0;
+      white-space: nowrap;
+    }
+    .sede-horario__time small {
+      font-size: 0.32em;
+      font-weight: 400;
+      letter-spacing: 0;
+      margin-left: 0.08em;
+      vertical-align: 0.5em;
+      color: var(--hr-muted);
+    }
+    .sede-horario__sep {
+      color: var(--hr-gold);
+      font-size: 0.72em;
+      letter-spacing: 0;
+      margin: 0 0.15em;
+      vertical-align: 0.05em;
+    }
+
+    .sede-horario__note {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: clamp(24px, 3vw, 32px);
+      background: var(--hr-bg-soft);
+      border-left: 2px solid var(--hr-gold);
+    }
+    @media (min-width: 760px) {
+      .sede-horario__note {
+        grid-template-columns: 220px 1fr;
+        align-items: start;
+        gap: clamp(24px, 4vw, 50px);
+      }
+    }
+
+    .sede-horario__note-label {
+      color: var(--hr-text);
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      line-height: 1.5;
+      text-transform: uppercase;
+      padding-top: 2px;
+    }
+
+    .sede-horario__note p {
+      margin: 0;
+      color: var(--hr-muted);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
     @media (max-width: 600px) {
-      .sede-showcase { padding-bottom: 65px; gap: 1.75rem; }
+      .sede-showcase { padding-bottom: 55px; gap: 1.75rem; }
       .sede-meta { gap: 18px; padding: 22px 0; }
       .sede-meta__value { font-size: 17px; }
       .sede-info { gap: 18px; }
       .sede-actions { gap: 16px 24px; }
+      .sede-horario__time { letter-spacing: -0.05em; }
     }
   </style>
 </head>
@@ -195,7 +373,7 @@
       <span class="eyebrow">H&R · Presencia</span>
       <h1 class="page-title">Encuéntranos.</h1>
       <p class="page-description">
-        Conoce nuestro punto de atención y las formas de entrar
+        Conoce nuestro punto de atención, horarios y las formas de entrar
         en contacto con Hernández &amp; Romero.
       </p>
     </section>
@@ -227,8 +405,8 @@
               <span class="sede-meta__value">El Salvador</span>
             </div>
             <div class="sede-meta__item">
-              <span class="sede-meta__label">Atención</span>
-              <span class="sede-meta__value">Con cita previa</span>
+              <span class="sede-meta__label">Horario</span>
+              <span class="sede-meta__value">Lun–Dom · 7:00–17:00</span>
             </div>
           </div>
 
@@ -240,6 +418,39 @@
           </div>
         </div>
       </div>
+
+      <!-- ===== HORARIOS ===== -->
+      <section class="sede-horario" aria-labelledby="horario-title">
+        <div class="sede-horario__header">
+          <div>
+            <span class="eyebrow">H&amp;R · Horarios de atención</span>
+            <h2 class="sede-horario__title" id="horario-title">
+              Abiertos<br>todos los días.
+            </h2>
+          </div>
+          <span class="sede-horario__badge">GMT-6 · Centroamérica</span>
+        </div>
+
+        <div class="sede-horario__display">
+          <div>
+            <span class="sede-horario__day-label">Lunes a domingo</span>
+            <span class="sede-horario__day-note">Atención continua, sin cierre al mediodía.</span>
+          </div>
+          <p class="sede-horario__time" aria-label="De 7 de la mañana a 5 de la tarde">
+            7:00<small>a.m.</small><span class="sede-horario__sep" aria-hidden="true">–</span>5:00<small>p.m.</small>
+          </p>
+        </div>
+
+        <div class="sede-horario__note">
+          <span class="sede-horario__note-label">Días festivos, asuetos<br>y fechas especiales</span>
+          <p>
+            Los horarios de atención podrían estar sujetos a modificaciones.
+            Para confirmar la disponibilidad, consulta previamente a través
+            de nuestros medios de contacto o visita nuestra sede central
+            con antelación.
+          </p>
+        </div>
+      </section>
     </section>
 
     <section class="dark-section">
