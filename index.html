@@ -41,12 +41,11 @@
     .hr-home .hero-slide__media{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#24231f}
     .hr-home .hero-slide__media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%}
     .hr-home .hero-slide__veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,15,14,.82) 0%,rgba(15,15,14,.58) 48%,rgba(15,15,14,.12) 100%),linear-gradient(0deg,rgba(15,15,14,.38),transparent 55%)}
-    .hr-home .hero-slide__body{position:relative;z-index:1;width:min(88%,1440px);height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:100px 0 120px;color:#fff}
-    .hr-home .hero-slide__body .home-kicker{color:#d4c3a5}
-    .hr-home .hero-slide__body .home-title{max-width:900px;margin:26px 0 22px;color:#fff;font-size:clamp(54px,8vw,112px);line-height:1.04}
+    .hr-home .hero-slide__body{position:relative;z-index:1;width:min(88%,1440px);height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:90px 0 125px;color:#fff;text-align:center}
+    .hr-home .hero-slide__body .home-title{max-width:1050px;margin:0 auto 34px;color:#fff;font-size:clamp(56px,8.5vw,118px);line-height:1.04;text-align:center}
     .hr-home .hero-slide__body .home-title em{color:#e0d3bd;font-style:italic}
-    .hr-home .hero-slide__body .home-hero-copy{max-width:460px;margin:0;color:rgba(255,255,255,.92);font-size:15px;line-height:1.8}
-    .hr-home .hero-slide__body .home-hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
+    .hr-home .hero-slide__body .home-hero-actions{display:flex;justify-content:center;align-items:center;margin-top:0}
+    .hr-home .hero-slide__body .home-button{min-width:210px;justify-content:center;gap:20px}
     .hr-home .home-hero-bottom{position:absolute;right:6%;bottom:25px;left:6%;z-index:4;display:flex;justify-content:space-between;gap:20px;color:rgba(255,255,255,.85);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;pointer-events:none}
     .hr-home .hero-controls{position:absolute;right:6%;bottom:62px;z-index:5;display:flex;align-items:center;gap:10px}
     .hr-home .hero-control{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.7);border-radius:50%;background:rgba(20,20,18,.3);color:#fff;font:inherit;font-size:21px;line-height:1;cursor:pointer}
@@ -117,9 +116,10 @@
     @media(max-width:600px){
       .hr-home .home-wrap{width:88%}
       .hr-home .home-hero{height:88svh;min-height:680px;max-height:820px}
-      .hr-home .hero-slide__body{width:88%;padding:85px 0 145px}
-      .hr-home .hero-slide__body .home-title{font-size:clamp(46px,12vw,76px);line-height:1.05}
-      .hr-home .hero-slide__body .home-hero-copy{max-width:390px;font-size:14px}
+      .hr-home .hero-slide__body{width:88%;padding:75px 0 145px;align-items:center;text-align:center}
+      .hr-home .hero-slide__body .home-title{max-width:100%;font-size:clamp(44px,11.5vw,76px);line-height:1.08;text-align:center;margin:0 auto 28px}
+      .hr-home .hero-slide__body .home-hero-actions{width:100%;justify-content:center}
+      .hr-home .hero-slide__body .home-button{width:auto;min-width:210px;max-width:280px}
       .hr-home .hero-slide__veil{background:linear-gradient(90deg,rgba(15,15,14,.84),rgba(15,15,14,.42)),linear-gradient(0deg,rgba(15,15,14,.62),transparent 78%)}
       .hr-home .home-hero-bottom{font-size:9px;letter-spacing:1px}
       .hr-home .hero-controls{right:6%;bottom:68px}
@@ -158,12 +158,9 @@
             </div>
             <div class="hero-slide__veil"></div>
             <div class="hero-slide__body">
-              <span class="home-kicker">Hernández &amp; Romero · El Salvador</span>
               <h1 id="home-title" class="home-title">El estilo<br>se lleva <em>puesto.</em></h1>
-              <p class="home-hero-copy">Prendas para expresar tu personalidad. Descubre ropa que acompaña tu día a día y encuentra nuevas formas de llevar tu estilo.</p>
               <div class="home-hero-actions">
-                <a class="home-button home-button--light" href="catalogo.html">Explorar catálogo</a>
-                <a class="home-button" href="sobre-nosotros.html" style="background:transparent;border-color:rgba(255,255,255,.75);color:#fff!important">Conócenos</a>
+                <a class="home-button" href="catalogo.html">Explorar catálogo</a>
               </div>
             </div>
           </article>
@@ -175,12 +172,9 @@
             </div>
             <div class="hero-slide__veil"></div>
             <div class="hero-slide__body">
-              <span class="home-kicker">Nueva temporada · 2026</span>
               <h2 class="home-title">Una colección<br><em>sin etiquetas.</em></h2>
-              <p class="home-hero-copy">Descubre las nuevas propuestas que llegan a nuestro catálogo. Diseño versátil, identidad propia y prendas para cada forma de ser.</p>
               <div class="home-hero-actions">
-                <a class="home-button home-button--light" href="novedades.html">Ver novedades</a>
-                <a class="home-button" href="catalogo.html" style="background:transparent;border-color:rgba(255,255,255,.75);color:#fff!important">Explorar catálogo</a>
+                <a class="home-button" href="novedades.html">Ver novedades</a>
               </div>
             </div>
           </article>
@@ -192,12 +186,9 @@
             </div>
             <div class="hero-slide__veil"></div>
             <div class="hero-slide__body">
-              <span class="home-kicker">El estilo · H&amp;R</span>
               <h2 class="home-title">Prendas que<br>cuentan <em>historias.</em></h2>
-              <p class="home-hero-copy">Seleccionadas para acompañarte en cada momento. Versatilidad que se adapta a tu forma de ser y a las ocasiones que importan.</p>
               <div class="home-hero-actions">
-                <a class="home-button home-button--light" href="catalogo.html">Explorar catálogo</a>
-                <a class="home-button" href="sobre-nosotros.html" style="background:transparent;border-color:rgba(255,255,255,.75);color:#fff!important">Sobre nosotros</a>
+                <a class="home-button" href="catalogo.html">Explorar catálogo</a>
               </div>
             </div>
           </article>
@@ -209,12 +200,9 @@
             </div>
             <div class="hero-slide__veil"></div>
             <div class="hero-slide__body">
-              <span class="home-kicker">Atención directa · WhatsApp</span>
               <h2 class="home-title">Tu próxima prenda,<br>a un <em>mensaje.</em></h2>
-              <p class="home-hero-copy">Consulta disponibilidad, tallas y precios directamente con nuestro equipo. Sin carritos, sin cuentas: solo una conversación.</p>
               <div class="home-hero-actions">
-                <a class="home-button home-button--light" href="tienda.html">Cómo comprar</a>
-                <a class="home-button" href="tienda.html" style="background:transparent;border-color:rgba(255,255,255,.75);color:#fff!important">Ir a la tienda</a>
+                <a class="home-button" href="tienda.html">Cómo comprar</a>
               </div>
             </div>
           </article>
