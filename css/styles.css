@@ -1618,9 +1618,10 @@ section {
 
 /* Flecha de la navegación */
 .brand-arrow {
-  width: 12px;
-  height: 12px;
+  width: 9px;
+  height: 9px;
 }
+
 
 /* La flecha del botón Tienda se adapta a su fondo */
 .nav-store .brand-arrow {
@@ -1667,10 +1668,10 @@ section {
 /* Tamaño adaptativo de flechas */
 @media (max-width: 900px) {
 
-  .brand-arrow {
-    width: 13px;
-    height: 13px;
-  }
+ .brand-arrow {
+  width: 9px;
+  height: 9px;
+}
 }
 
 /* Movimiento reducido */
