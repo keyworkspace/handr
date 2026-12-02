@@ -1,86 +1,922 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f0e9">
-  <title>Sobre nosotros | H&R</title>
-  <meta name="description" content="Conoce la identidad y filosofía de Hernández & Romero.">
+
+  <title>Sobre nosotros | Hernández & Romero</title>
+
+  <meta
+    name="description"
+    content="Conoce Hernández & Romero: una tienda de ropa fundada en 2026 por dos hermanos. Moda para diferentes edades y estilos, sublimación personalizada y mucho más."
+  >
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
   <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    /* =========================================
+       SOBRE NOSOTROS
+    ========================================= */
+
+    .about-page {
+      padding-bottom: clamp(80px, 10vw, 130px);
+    }
+
+    /* =========================================
+       HISTORIA
+    ========================================= */
+
+    .about-story {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+      align-items: center;
+      gap: clamp(36px, 7vw, 100px);
+      padding: 15px 0 clamp(85px, 11vw, 140px);
+    }
+
+    .about-story-copy {
+      max-width: 570px;
+    }
+
+    .about-kicker {
+      display: block;
+      margin-bottom: 20px;
+      color: var(--hr-gold);
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .about-story-title {
+      margin: 0;
+      color: var(--hr-text);
+      font-family: var(--serif);
+      font-size: clamp(45px, 6vw, 82px);
+      font-weight: 400;
+      letter-spacing: -2.5px;
+      line-height: 0.98;
+    }
+
+    .about-story-copy p {
+      max-width: 49ch;
+      margin: 24px 0 0;
+      color: var(--hr-muted);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.95;
+    }
+
+    .about-story-copy p + p {
+      margin-top: 15px;
+    }
+
+    .about-story-image {
+      position: relative;
+      min-width: 0;
+      aspect-ratio: 0.88 / 1;
+      overflow: hidden;
+      background: var(--hr-bg-soft);
+    }
+
+    .about-story-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(0.2);
+    }
+
+    .about-story-image figcaption {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      left: 14px;
+      padding: 14px 16px;
+      background: rgba(243, 240, 233, 0.95);
+      color: var(--hr-text);
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    /* =========================================
+       CIFRA / FUNDACIÓN
+    ========================================= */
+
+    .about-foundation {
+      display: grid;
+      grid-template-columns: minmax(180px, 0.55fr) minmax(0, 1.45fr);
+      gap: clamp(30px, 6vw, 85px);
+      align-items: center;
+      padding: clamp(35px, 5vw, 60px) 0;
+      border-top: 1px solid var(--hr-border);
+      border-bottom: 1px solid var(--hr-border);
+    }
+
+    .about-foundation-year {
+      margin: 0;
+      color: var(--hr-text);
+      font-family: var(--serif);
+      font-size: clamp(76px, 11vw, 140px);
+      font-weight: 400;
+      letter-spacing: -7px;
+      line-height: 0.9;
+    }
+
+    .about-foundation-copy {
+      max-width: 570px;
+    }
+
+    .about-foundation-copy h2 {
+      margin: 0 0 15px;
+      color: var(--hr-text);
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.8px;
+      line-height: 1.15;
+    }
+
+    .about-foundation-copy p {
+      margin: 0;
+      color: var(--hr-muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* =========================================
+       SERVICIOS
+    ========================================= */
+
+    .about-services {
+      padding: clamp(85px, 10vw, 130px) 0;
+    }
+
+    .about-section-heading {
+      max-width: 690px;
+      margin-bottom: clamp(36px, 5vw, 58px);
+    }
+
+    .about-section-title {
+      margin: 0;
+      color: var(--hr-text);
+      font-family: var(--serif);
+      font-size: clamp(42px, 5.5vw, 70px);
+      font-weight: 400;
+      letter-spacing: -1.8px;
+      line-height: 1;
+    }
+
+    .about-section-description {
+      max-width: 52ch;
+      margin: 20px 0 0;
+      color: var(--hr-muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .about-services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .about-service-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 300px;
+      padding: clamp(25px, 4vw, 42px);
+      border: 1px solid var(--hr-border);
+      background: transparent;
+    }
+
+    .about-service-number {
+      color: var(--hr-gold);
+      font-family: var(--serif);
+      font-size: 25px;
+      line-height: 1;
+    }
+
+    .about-service-content {
+      margin-top: 50px;
+    }
+
+    .about-service-content h3 {
+      margin: 0;
+      color: var(--hr-text);
+      font-family: var(--serif);
+      font-size: clamp(29px, 3.5vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.7px;
+      line-height: 1.1;
+    }
+
+    .about-service-content p {
+      max-width: 45ch;
+      margin: 15px 0 0;
+      color: var(--hr-muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .about-service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .about-service-tags span {
+      padding: 7px 10px;
+      border: 1px solid var(--hr-border);
+      color: var(--hr-muted);
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* =========================================
+       SUBLIMACIÓN DESTACADA
+    ========================================= */
+
+    .custom-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-height: 410px;
+      background: var(--hr-bg-soft);
+    }
+
+    .custom-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: clamp(30px, 6vw, 75px);
+    }
+
+    .custom-title {
+      margin: 0;
+      color: var(--hr-text);
+      font-family: var(--serif);
+      font-size: clamp(37px, 4.5vw, 58px);
+      font-weight: 400;
+      letter-spacing: -1.4px;
+      line-height: 1.02;
+    }
+
+    .custom-copy p {
+      max-width: 44ch;
+      margin: 22px 0 0;
+      color: var(--hr-muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .custom-copy .text-link {
+      margin-top: 27px;
+    }
+
+    .custom-image {
+      min-width: 0;
+      min-height: 300px;
+      overflow: hidden;
+    }
+
+    .custom-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* =========================================
+       FILOSOFÍA
+    ========================================= */
+
+    .about-philosophy {
+      padding: clamp(85px, 10vw, 130px) 0;
+    }
+
+    .about-values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--hr-border);
+      border-bottom: 1px solid var(--hr-border);
+    }
+
+    .about-value {
+      padding: 30px 25px;
+    }
+
+    .about-value:first-child {
+      padding-left: 0;
+    }
+
+    .about-value + .about-value {
+      border-left: 1px solid var(--hr-border);
+    }
+
+    .about-value h3 {
+      margin: 0;
+      color: var(--hr-text);
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .about-value p {
+      max-width: 32ch;
+      margin: 14px 0 0;
+      color: var(--hr-muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    /* =========================================
+       EQUIPO
+    ========================================= */
+
+    .about-team {
+      padding: clamp(70px, 9vw, 110px) 0;
+      border-top: 1px solid var(--hr-border);
+    }
+
+    .about-team-content {
+      max-width: 760px;
+    }
+
+    .about-team-title {
+      margin: 0;
+      color: var(--hr-text);
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 76px);
+      font-weight: 400;
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+
+    .about-team-content p {
+      max-width: 55ch;
+      margin: 24px 0 0;
+      color: var(--hr-muted);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.95;
+    }
+
+    .about-team-highlight {
+      display: inline-block;
+      margin-top: 28px;
+      color: var(--hr-gold);
+      font-family: var(--serif);
+      font-size: clamp(28px, 4vw, 42px);
+      font-style: italic;
+    }
+
+    /* =========================================
+       FLECHAS
+    ========================================= */
+
+    .about-page .text-link__arrow {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      margin-left: 9px;
+      object-fit: contain;
+      vertical-align: -2px;
+      transition: transform 220ms ease;
+    }
+
+    .about-page a.text-link:hover .text-link__arrow,
+    .about-page a.text-link:focus-visible .text-link__arrow {
+      transform: translate(3px, -2px);
+    }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+
+    @media (max-width: 850px) {
+      .about-story {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .about-story-copy {
+        max-width: 680px;
+      }
+
+      .about-story-image {
+        max-height: 520px;
+        aspect-ratio: 1.3 / 1;
+      }
+
+      .about-foundation {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .custom-section {
+        grid-template-columns: 1fr;
+      }
+
+      .custom-image {
+        min-height: 320px;
+        max-height: 460px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .about-story-title {
+        font-size: clamp(43px, 11vw, 62px);
+      }
+
+      .about-story-image {
+        aspect-ratio: 1 / 1;
+      }
+
+      .about-foundation-year {
+        font-size: 100px;
+      }
+
+      .about-services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-service-card {
+        min-height: 260px;
+      }
+
+      .about-values-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-value {
+        padding: 24px 0;
+      }
+
+      .about-value:first-child {
+        padding-left: 0;
+      }
+
+      .about-value + .about-value {
+        border-top: 1px solid var(--hr-border);
+        border-left: 0;
+      }
+
+      .custom-copy {
+        padding: 35px 25px;
+      }
+
+      .custom-image {
+        min-height: 260px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .about-page .text-link__arrow {
+        transition: none;
+      }
+
+      .about-page a.text-link:hover .text-link__arrow,
+      .about-page a.text-link:focus-visible .text-link__arrow {
+        transform: none;
+      }
+    }
+  </style>
 </head>
+
 <body data-page="nosotros">
+
   <div data-layout="header"></div>
 
   <main id="main-content">
+
+    <!-- =====================================
+         INTRODUCCIÓN
+    ====================================== -->
+
     <section class="page-intro page-shell">
-      <span class="eyebrow">La firma · H&R</span>
-      <h1 class="page-title">Más que vestir.<br>Una forma de expresión.</h1>
+
+      <span class="eyebrow">H&amp;R · Nuestra historia</span>
+
+      <h1 class="page-title">
+        Vestimos ideas.<br>
+        Creamos posibilidades.
+      </h1>
+
       <p class="page-description">
-        Hernández & Romero nace de una idea: el estilo no tiene una sola forma.
-        Es identidad, actitud y libertad para expresarse.
+        Somos Hernández &amp; Romero, una tienda de ropa que cree
+        en la libertad de vestir, la creatividad y las ideas que
+        se convierten en proyectos.
       </p>
+
     </section>
 
-    <section class="page-shell">
-      <div class="story-grid">
-        <img class="story-image"
-          src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85"
-          alt="Espacio de moda y diseño" loading="lazy">
+    <div class="about-page page-shell">
 
-        <div class="story-copy">
-          <span class="eyebrow">Nuestra identidad</span>
-          <h2 class="section-heading">Una firma con personalidad propia.</h2>
+      <!-- =====================================
+           NUESTRA HISTORIA
+      ====================================== -->
+
+      <section class="about-story">
+
+        <div class="about-story-copy">
+
+          <span class="about-kicker">
+            Quiénes somos
+          </span>
+
+          <h2 class="about-story-title">
+            Una idea entre hermanos. Un proyecto con propósito.
+          </h2>
+
           <p>
-            Hernández & Romero es una propuesta de moda que busca reunir
-            versatilidad, estética y personalidad en una misma identidad.
+            Hernández &amp; Romero nació en 2026, a partir de la
+            iniciativa de dos hermanos que compartían grandes sueños,
+            metas y objetivos. Lo que comenzó como una idea se convirtió
+            en el propósito de construir una tienda con identidad propia.
           </p>
+
           <p>
-            Creemos que cada persona construye su propio estilo.
-            Por eso, nuestra visión contempla distintas prendas,
-            accesorios y propuestas para diferentes formas de expresión.
+            Somos una tienda de ropa que busca acercar distintas
+            propuestas a personas de todas las edades, con prendas
+            que acompañan diferentes gustos, personalidades y estilos
+            de vida.
           </p>
+
           <p>
-            Nuestra identidad se construye a partir de una presentación
-            cuidada, una selección versátil y una relación cercana con
-            quienes eligen la marca.
+            También creemos que la ropa puede representar mucho más
+            que una prenda: puede comunicar una identidad, distinguir
+            un equipo o darle forma a una idea. Por eso, incorporamos
+            servicios de personalización y sublimación.
           </p>
+
         </div>
+
+        <figure class="about-story-image">
+
+          <img
+            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85"
+            alt="Interior de una tienda de ropa"
+            loading="lazy"
+          >
+
+          <figcaption>
+            Hernández &amp; Romero · Fundada en 2026
+          </figcaption>
+
+        </figure>
+
+      </section>
+
+      <!-- =====================================
+           FUNDACIÓN
+      ====================================== -->
+
+      <section class="about-foundation">
+
+        <p class="about-foundation-year">
+          2026
+        </p>
+
+        <div class="about-foundation-copy">
+
+          <span class="about-kicker">
+            El comienzo
+          </span>
+
+          <h2>
+            Dos hermanos. Grandes sueños. Una misma dirección.
+          </h2>
+
+          <p>
+            Fundamos H&amp;R con la intención de crear algo propio,
+            desarrollar nuestras ideas y construir una marca capaz
+            de crecer junto a las personas que confían en nosotros.
+            No buscamos simplemente seguir lo establecido:
+            queremos explorar nuevas posibilidades y desafiar
+            lo común.
+          </p>
+
+        </div>
+
+      </section>
+
+      <!-- =====================================
+           QUÉ HACEMOS
+      ====================================== -->
+
+      <section class="about-services">
+
+        <div class="about-section-heading">
+
+          <span class="about-kicker">
+            Nuestra actividad
+          </span>
+
+          <h2 class="about-section-title">
+            ¿Qué hacemos?
+          </h2>
+
+          <p class="about-section-description">
+            Nuestra propuesta combina moda y personalización.
+            Ofrecemos alternativas para vestir y soluciones
+            para quienes desean llevar sus propias ideas a una prenda.
+          </p>
+
+        </div>
+
+        <div class="about-services-grid">
+
+          <!-- SERVICIO 01 -->
+
+          <article class="about-service-card">
+
+            <span class="about-service-number">01</span>
+
+            <div class="about-service-content">
+
+              <h3>
+                Venta de ropa.
+              </h3>
+
+              <p>
+                Comercializamos prendas para todas las edades y
+                diferentes estilos. Desde opciones casuales hasta
+                propuestas para quienes buscan expresar su propia
+                personalidad a través de la moda.
+              </p>
+
+              <div class="about-service-tags">
+                <span>Camisas</span>
+                <span>Pantalones</span>
+                <span>Faldas</span>
+                <span>Y mucho más</span>
+              </div>
+
+            </div>
+
+          </article>
+
+          <!-- SERVICIO 02 -->
+
+          <article class="about-service-card">
+
+            <span class="about-service-number">02</span>
+
+            <div class="about-service-content">
+
+              <h3>
+                Sublimación personalizada.
+              </h3>
+
+              <p>
+                Personalizamos camisas mediante sublimación para
+                convertir diseños, imágenes e identidades en prendas
+                con una propuesta propia.
+              </p>
+
+              <div class="about-service-tags">
+                <span>Diseños personalizados</span>
+                <span>Identidad visual</span>
+                <span>Camisas</span>
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- =====================================
+         SERVICIO PARA NEGOCIOS
+    ====================================== -->
+
+    <section class="custom-section">
+
+      <div class="custom-copy">
+
+        <span class="about-kicker">
+          Para negocios y equipos
+        </span>
+
+        <h2 class="custom-title">
+          Tu negocio.<br>
+          Tu identidad.<br>
+          Tus uniformes.
+        </h2>
+
+        <p>
+          ¿Tienes un negocio y necesitas camisas o uniformes
+          con el logo de tu empresa? En H&amp;R podemos ayudarte
+          a personalizarlos mediante sublimación.
+          Cuéntanos tu idea y trabajemos en una propuesta para tu equipo.
+        </p>
+
+        <a class="text-link" href="tienda.html">
+          Conoce nuestra tienda
+
+          <img
+            class="text-link__arrow"
+            src="assets/flechasinfondo.svg"
+            alt=""
+            aria-hidden="true"
+          >
+        </a>
+
       </div>
+
+      <div class="custom-image">
+
+        <img
+          src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=85"
+          alt="Camisas que pueden utilizarse para personalización"
+          loading="lazy"
+        >
+
+      </div>
+
     </section>
+
+    <div class="about-page page-shell">
+
+      <!-- =====================================
+           FILOSOFÍA
+      ====================================== -->
+
+      <section class="about-philosophy">
+
+        <div class="about-section-heading">
+
+          <span class="about-kicker">
+            Lo que nos define
+          </span>
+
+          <h2 class="about-section-title">
+            Nuestra filosofía.
+          </h2>
+
+          <p class="about-section-description">
+            Más que comercializar prendas, queremos construir
+            una experiencia que conecte con las personas y sus ideas.
+          </p>
+
+        </div>
+
+        <div class="about-values-grid">
+
+          <article class="about-value">
+
+            <h3>Autenticidad.</h3>
+
+            <p>
+              Cada persona tiene una manera propia de expresarse.
+              Creemos en la libertad de elegir y construir un estilo
+              que represente quién eres.
+            </p>
+
+          </article>
+
+          <article class="about-value">
+
+            <h3>Creatividad.</h3>
+
+            <p>
+              Las buenas ideas merecen tomar forma. Apostamos por
+              la personalización, las nuevas propuestas y las
+              posibilidades que nacen de imaginar.
+            </p>
+
+          </article>
+
+          <article class="about-value">
+
+            <h3>Compromiso.</h3>
+
+            <p>
+              Trabajamos para ofrecer atención cercana, comunicación
+              clara y soluciones que respondan a las necesidades
+              de nuestros clientes.
+            </p>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- =====================================
+           NUESTRO EQUIPO
+      ====================================== -->
+
+      <section class="about-team">
+
+        <div class="about-team-content">
+
+          <span class="about-kicker">
+            Las personas detrás de H&amp;R
+          </span>
+
+          <h2 class="about-team-title">
+            No seguimos lo común.<br>
+            Construimos lo nuestro.
+          </h2>
+
+          <p>
+            Detrás de Hernández &amp; Romero hay dos hermanos,
+            grandes aspiraciones y un equipo que comparte la
+            voluntad de convertir los objetivos en resultados.
+          </p>
+
+          <p>
+            Nos gusta llamarnos un equipo de
+            <em>all-rockstars</em>: personas con iniciativa,
+            talento y determinación, dispuestas a aportar,
+            aprender y desafiar lo establecido.
+          </p>
+
+          <span class="about-team-highlight">
+            All-rockstars. One vision.
+          </span>
+
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- =====================================
+         CIERRE
+    ====================================== -->
 
     <section class="dark-section">
-      <div class="page-shell">
-        <span class="eyebrow">Lo que nos define</span>
-        <h2 class="section-heading">Nuestra filosofía.</h2>
 
-        <div class="values-grid">
-          <article class="value-card">
-            <h3>Identidad</h3>
-            <p>Una marca reconocible, con una estética coherente y personalidad definida.</p>
-          </article>
-          <article class="value-card">
-            <h3>Versatilidad</h3>
-            <p>Propuestas que acompañan diferentes estilos, ocasiones y formas de expresión.</p>
-          </article>
-          <article class="value-card">
-            <h3>Atención</h3>
-            <p>Una experiencia de compra basada en la comunicación clara y el trato directo.</p>
-          </article>
-        </div>
+      <div class="page-shell" style="text-align:center">
+
+        <span class="eyebrow">
+          Hernández &amp; Romero
+        </span>
+
+        <h2 class="section-heading">
+          Ahora que nos conoces,<br>
+          descubre lo que hacemos.
+        </h2>
+
+        <p>
+          Explora nuestras prendas y conoce nuestras propuestas.
+        </p>
+
+        <a class="text-link" href="catalogo.html">
+
+          Explorar catálogo
+
+          <img
+            class="text-link__arrow"
+            src="assets/flechasinfondo.svg"
+            alt=""
+            aria-hidden="true"
+          >
+
+        </a>
+
       </div>
+
     </section>
 
-    <section class="page-intro page-shell">
-      <span class="eyebrow">Hernández & Romero</span>
-      <h2 class="section-heading">Descubre nuestra propuesta.</h2>
-      <a class="text-link" href="catalogo.html">Explorar catálogo ↗</a>
-    </section>
   </main>
 
   <div data-layout="footer"></div>
+
   <script src="layouts/layouts.js" defer></script>
+
 </body>
 </html>
