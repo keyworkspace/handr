@@ -17,6 +17,26 @@
   const currentPage = document.body.dataset.page || "inicio";
 
   /* =========================================
+     VIDEO DE IDENTIDAD H&R
+  ========================================= */
+
+  const brandVideo = `
+    <video
+      class="brand__video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      disablepictureinpicture
+      aria-hidden="true"
+    >
+      <source src="assets/logo.mp4" type="video/mp4">
+      Tu navegador no puede reproducir este video.
+    </video>
+  `;
+
+  /* =========================================
      FLECHA DE IDENTIDAD H&R
   ========================================= */
 
@@ -28,6 +48,126 @@
       aria-hidden="true"
     >
   `;
+
+  /* =========================================
+     ESTILOS DE IDENTIDAD Y HEADER
+  ========================================= */
+
+  function injectBrandStyles() {
+
+    if (document.getElementById("hr-brand-dynamic-styles")) {
+      return;
+    }
+
+    const styles = document.createElement("style");
+
+    styles.id = "hr-brand-dynamic-styles";
+
+    styles.textContent = `
+
+      /* FONDO GENERAL */
+
+      html,
+      body {
+        background-color: #ffffff;
+      }
+
+      /* HEADER */
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        background-color: #ffffff;
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
+        will-change: transform;
+      }
+
+      .site-header.is-scrolled {
+        background-color: #ffffff;
+      }
+
+      .site-header.is-hidden {
+        transform: translateY(-100%);
+      }
+
+      /* VIDEO DEL LOGOTIPO */
+
+      .brand__video {
+        display: block;
+        width: 190px;
+        height: auto;
+        max-width: 100%;
+        max-height: 76px;
+        object-fit: contain;
+        object-position: center;
+        background-color: #ffffff;
+        border: 0;
+        outline: none;
+      }
+
+      .brand {
+        background-color: #ffffff;
+      }
+
+      /* IDENTIDAD DEL FOOTER */
+
+      .brand--footer {
+        background-color: #ffffff;
+      }
+
+      .brand--footer .brand__video {
+        width: 180px;
+        max-height: 72px;
+      }
+
+      .site-footer {
+        background-color: #ffffff;
+        color: #111111;
+      }
+
+      .site-footer a {
+        color: #333333;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 900px) {
+
+        .brand__video {
+          width: 155px;
+          max-height: 65px;
+        }
+
+        .brand--footer .brand__video {
+          width: 155px;
+        }
+
+        .site-header {
+          transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
+        }
+
+      }
+
+      /* ACCESIBILIDAD */
+
+      @media (prefers-reduced-motion: reduce) {
+
+        .site-header {
+          transition: none;
+        }
+
+      }
+
+    `;
+
+    document.head.appendChild(styles);
+  }
 
   /* =========================================
      HEADER
@@ -47,8 +187,7 @@
           href="index.html"
           aria-label="Hernández y Romero, inicio"
         >
-          <span class="brand__monogram">H<span>&</span>R</span>
-          <span class="brand__name">HERNÁNDEZ & ROMERO</span>
+          ${brandVideo}
         </a>
 
         <button
@@ -103,15 +242,16 @@
       <div class="site-footer__main">
 
         <!-- IDENTIDAD DE MARCA -->
+
         <div class="footer-brand">
 
-          <a class="brand brand--footer" href="index.html">
+          <a
+            class="brand brand--footer"
+            href="index.html"
+            aria-label="Hernández y Romero, inicio"
+          >
 
-            <span class="brand__monogram">H<span>&</span>R</span>
-
-            <span class="brand__name">
-              HERNÁNDEZ & ROMERO
-            </span>
+            ${brandVideo}
 
           </a>
 
@@ -123,6 +263,7 @@
         </div>
 
         <!-- EXPLORACIÓN -->
+
         <div class="footer-column">
 
           <h2>Explorar</h2>
@@ -136,6 +277,7 @@
         </div>
 
         <!-- INFORMACIÓN LEGAL -->
+
         <div class="footer-column">
 
           <h2>Información</h2>
@@ -159,6 +301,7 @@
         </div>
 
         <!-- CONTACTO -->
+
         <div class="footer-column">
 
           <h2>Contacto</h2>
@@ -178,6 +321,7 @@
       </div>
 
       <!-- PIE INFERIOR -->
+
       <div class="site-footer__bottom">
 
         <span>
@@ -203,6 +347,8 @@
 
   function mountLayouts() {
 
+    injectBrandStyles();
+
     document
       .querySelectorAll('[data-layout="header"]')
       .forEach(element => {
@@ -221,7 +367,48 @@
         element.textContent = new Date().getFullYear();
       });
 
+    initializeBrandVideos();
     initializeNavigation();
+  }
+
+  /* =========================================
+     REPRODUCCIÓN DE VIDEOS
+  ========================================= */
+
+  function initializeBrandVideos() {
+
+    const videos = document.querySelectorAll(".brand__video");
+
+    videos.forEach(video => {
+
+      video.muted = true;
+      video.loop = true;
+      video.autoplay = true;
+      video.playsInline = true;
+
+      const playVideo = () => {
+
+        const playback = video.play();
+
+        if (playback && typeof playback.catch === "function") {
+          playback.catch(() => {
+            // El navegador puede bloquear el autoplay.
+            // El video seguirá disponible para reproducción manual.
+          });
+        }
+
+      };
+
+      if (video.readyState >= 2) {
+        playVideo();
+      } else {
+        video.addEventListener("loadeddata", playVideo, {
+          once: true
+        });
+      }
+
+    });
+
   }
 
   /* =========================================
@@ -234,7 +421,7 @@
     const nav = document.querySelector(".primary-nav");
     const siteHeader = document.querySelector(".site-header");
 
-    if (!toggle || !nav) return;
+    if (!toggle || !nav || !siteHeader) return;
 
     function closeMenu() {
 
@@ -244,6 +431,8 @@
       nav.classList.remove("is-open");
 
       document.body.classList.remove("menu-open");
+
+      updateHeader();
     }
 
     function openMenu() {
@@ -254,9 +443,13 @@
       nav.classList.add("is-open");
 
       document.body.classList.add("menu-open");
+
+      // Mantener visible el header mientras el menú está abierto.
+      siteHeader.classList.remove("is-hidden");
+
     }
 
-    /* Alternar menú */
+    /* ALTERNAR MENÚ */
 
     toggle.addEventListener("click", () => {
 
@@ -271,7 +464,7 @@
 
     });
 
-    /* Cerrar al seleccionar una página */
+    /* CERRAR AL SELECCIONAR UNA PÁGINA */
 
     nav.querySelectorAll("a").forEach(link => {
 
@@ -279,7 +472,7 @@
 
     });
 
-    /* Cerrar con Escape */
+    /* CERRAR CON ESCAPE */
 
     document.addEventListener("keydown", event => {
 
@@ -289,7 +482,7 @@
 
     });
 
-    /* Cerrar al cambiar a escritorio */
+    /* CERRAR AL CAMBIAR A ESCRITORIO */
 
     window.addEventListener("resize", () => {
 
@@ -299,14 +492,69 @@
 
     });
 
-    /* Estado visual del encabezado al desplazarse */
+    /* =====================================
+       HEADER INTELIGENTE AL DESPLAZARSE
+    ===================================== */
+
+    let lastScrollY = window.scrollY;
+
+    const scrollThreshold = 8;
+    const topThreshold = 100;
 
     function updateHeader() {
 
-      siteHeader?.classList.toggle(
+      const currentScrollY = window.scrollY;
+
+      // Estado visual al desplazarse.
+
+      siteHeader.classList.toggle(
         "is-scrolled",
-        window.scrollY > 30
+        currentScrollY > 30
       );
+
+      // El header permanece visible en el inicio.
+
+      if (currentScrollY <= topThreshold) {
+
+        siteHeader.classList.remove("is-hidden");
+
+        lastScrollY = currentScrollY;
+
+        return;
+      }
+
+      // No ocultar el header cuando el menú está abierto.
+
+      if (
+        document.body.classList.contains("menu-open")
+      ) {
+
+        siteHeader.classList.remove("is-hidden");
+
+        lastScrollY = currentScrollY;
+
+        return;
+      }
+
+      const difference = currentScrollY - lastScrollY;
+
+      // Desplazamiento hacia abajo: ocultar.
+
+      if (difference > scrollThreshold) {
+
+        siteHeader.classList.add("is-hidden");
+
+      }
+
+      // Desplazamiento hacia arriba: mostrar.
+
+      else if (difference < -scrollThreshold) {
+
+        siteHeader.classList.remove("is-hidden");
+
+      }
+
+      lastScrollY = currentScrollY;
 
     }
 
