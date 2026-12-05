@@ -8,15 +8,94 @@
   <meta name="description" content="Información legal y políticas de Hernández & Romero.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .legal-page {
+      --lp-cream: #f3f0e9;
+      --lp-ink: #171715;
+      --lp-muted: #5a5750;
+      --lp-gold: #b5a17d;
+      --lp-border: rgba(36, 35, 31, 0.14);
+      --lp-serif: "Bodoni Moda", "Times New Roman", serif;
+      --lp-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+      background: var(--lp-cream);
+      color: var(--lp-ink);
+      font-family: var(--lp-sans);
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .legal-page *, .legal-page *::before, .legal-page *::after { box-sizing: border-box; }
+    .legal-page .page-shell { width: min(90%, 1380px); margin-inline: auto; }
+    .legal-page .eyebrow {
+      display: inline-block;
+      margin: 0 0 20px;
+      color: var(--lp-gold);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .legal-page .page-intro { padding: clamp(85px, 10vw, 135px) 0 clamp(40px, 5vw, 60px); }
+    .legal-page .page-title {
+      margin: 0;
+      font-family: var(--lp-serif);
+      font-size: clamp(46px, 7vw, 96px);
+      font-weight: 400;
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+    .legal-page .page-description {
+      max-width: 620px;
+      margin: 28px 0 0;
+      color: var(--lp-muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+    .legal-page .legal-content { padding-bottom: clamp(85px, 10vw, 130px); }
+    .legal-page .legal-content section { padding: 38px 0; border-top: 1px solid var(--lp-border); }
+    .legal-page .legal-content section:first-child { padding-top: 0; border-top: 0; }
+    .legal-page .legal-content h2 {
+      margin: 0 0 18px;
+      font-family: var(--lp-serif);
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 400;
+      letter-spacing: -1px;
+      line-height: 1.1;
+    }
+    .legal-page .legal-content p {
+      max-width: 720px;
+      margin: 0 0 14px;
+      color: var(--lp-muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+    .legal-page .legal-content p strong { color: var(--lp-ink); font-weight: 600; }
+    .legal-page .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--lp-ink);
+      color: var(--lp-ink);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .legal-page .text-link:hover { border-color: var(--lp-gold); }
+  </style>
 </head>
 <body data-page="legal">
+
   <div data-layout="header"></div>
 
-  <main id="main-content">
+  <main id="main-content" class="legal-page">
     <section class="page-intro page-shell">
-      <span class="eyebrow">H&R · Información</span>
+      <span class="eyebrow">H&amp;R · Información</span>
       <h1 class="page-title">Información legal.</h1>
       <p class="page-description">
         Consulta las condiciones y políticas relacionadas con
@@ -73,14 +152,15 @@
         <h2>Contacto</h2>
         <p>
           Para consultas relacionadas con esta información,
-          utiliza los canales oficiales de atención de Hernández & Romero.
+          utiliza los canales oficiales de atención de Hernández &amp; Romero.
         </p>
-        <a class="text-link" href="tienda.html">Canales de atención ↗</a>
+        <a class="text-link" href="tienda.html">Canales de atención →</a>
       </section>
     </div>
   </main>
 
   <div data-layout="footer"></div>
   <script src="layouts/layouts.js" defer></script>
+
 </body>
 </html>
