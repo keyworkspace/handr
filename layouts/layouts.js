@@ -2,8 +2,8 @@
    H&R · SISTEMA DE LAYOUTS
    Inyecta header/footer compartidos y su CSS.
    Logo: assets/logo.mp4 (único logo, sin texto).
-   Header y footer en blanco puro (#ffffff) para
-   integrar el video-logo sin recuadro.
+   Header y footer en blanco puro (#ffffff).
+   "Legal" solo aparece en el footer.
    ===================================================== */
 (function () {
   'use strict';
@@ -11,15 +11,20 @@
   var BRAND    = 'Hernández & Romero';
   var WHATSAPP = 'https://wa.me/50300000000';
 
-  var NAV = [
+  /* Header: sin "Legal" */
+  var NAV_HEADER = [
     { page: 'inicio',         href: 'index.html',          label: 'Inicio'    },
     { page: 'catalogo',       href: 'catalogo.html',       label: 'Catálogo'  },
     { page: 'novedades',      href: 'novedades.html',      label: 'Novedades' },
     { page: 'sedes',          href: 'sedes.html',          label: 'Sedes'     },
     { page: 'sobre-nosotros', href: 'sobre-nosotros.html', label: 'Nosotros'  },
-    { page: 'tienda',         href: 'tienda.html',         label: 'Tienda'    },
-    { page: 'legal',          href: 'legal.html',          label: 'Legal'     }
+    { page: 'tienda',         href: 'tienda.html',         label: 'Tienda'    }
   ];
+
+  /* Footer: incluye "Legal" */
+  var NAV_FOOTER = NAV_HEADER.concat([
+    { page: 'legal', href: 'legal.html', label: 'Legal' }
+  ]);
 
   var prefersReducedMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,7 +51,7 @@
   /* ---------------- HEADER ---------------- */
   function buildHeader() {
     var current = activePage();
-    var links = NAV.map(function (i) {
+    var links = NAV_HEADER.map(function (i) {
       var active = i.page === current;
       return '<a class="site-nav__link' + (active ? ' is-active' : '') + '"' +
         ' href="' + i.href + '"' +
@@ -78,7 +83,7 @@
   /* ---------------- FOOTER ---------------- */
   function buildFooter() {
     var year  = new Date().getFullYear();
-    var links = NAV.map(function (i) {
+    var links = NAV_FOOTER.map(function (i) {
       return '<li><a href="' + i.href + '">' + esc(i.label) + '</a></li>';
     }).join('');
 
