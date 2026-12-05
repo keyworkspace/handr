@@ -124,13 +124,39 @@
         max-height: 72px;
       }
 
+      /* =====================================
+         COLORES DEL FOOTER
+         FONDO BLANCO / TEXTO BLANCO
+      ===================================== */
+
       .site-footer {
-        background-color: #ffffff;
-        color: #111111;
+        background-color: #ffffff !important;
+        color: #ffffff !important;
+      }
+
+      .site-footer,
+      .site-footer *,
+      .site-footer p,
+      .site-footer h2,
+      .site-footer span,
+      .site-footer a,
+      .site-footer strong,
+      .site-footer small {
+        color: #ffffff !important;
       }
 
       .site-footer a {
-        color: #333333;
+        text-decoration-color: #ffffff;
+      }
+
+      .site-footer a:hover {
+        color: #ffffff !important;
+        opacity: 0.7;
+      }
+
+      .site-footer .brand,
+      .site-footer .brand__video {
+        background-color: #ffffff;
       }
 
       /* RESPONSIVE */
