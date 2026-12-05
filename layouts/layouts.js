@@ -1,23 +1,387 @@
-/* FOOTER: FONDO BLANCO Y TEXTO NEGRO */
+/* =====================================================
+   H&R · SISTEMA DE LAYOUTS
+   Inyecta header/footer compartidos y su CSS.
+   Este archivo debe ser JavaScript, no CSS.
+   ===================================================== */
+(function () {
+  'use strict';
 
-.site-footer {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-}
+  var BRAND    = 'Hernández & Romero';
+  var WHATSAPP = 'https://wa.me/50300000000';
 
-.site-footer,
-.site-footer *,
-.site-footer p,
-.site-footer h2,
-.site-footer span,
-.site-footer a {
-  color: #000000 !important;
-}
+  var NAV = [
+    { page: 'inicio',         href: 'index.html',          label: 'Inicio'    },
+    { page: 'catalogo',       href: 'catalogo.html',       label: 'Catálogo'  },
+    { page: 'novedades',      href: 'novedades.html',      label: 'Novedades' },
+    { page: 'sedes',          href: 'sedes.html',          label: 'Sedes'     },
+    { page: 'sobre-nosotros', href: 'sobre-nosotros.html', label: 'Nosotros'  },
+    { page: 'tienda',         href: 'tienda.html',         label: 'Tienda'    },
+    { page: 'legal',          href: 'legal.html',          label: 'Legal'     }
+  ];
 
-.site-footer a {
-  text-decoration-color: #000000;
-}
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
 
-.site-footer a:hover {
-  color: #555555 !important;
-}
+  function activePage() {
+    return (document.body && document.body.getAttribute('data-page')) || '';
+  }
+
+  /* ---------------- HEADER ---------------- */
+  function buildHeader() {
+    var current = activePage();
+
+    var links = NAV.map(function (i) {
+      var active = i.page === current;
+      return '<a class="site-nav__link' + (active ? ' is-active' : '') + '"' +
+        ' href="' + i.href + '"' +
+        (active ? ' aria-current="page"' : '') + '>' +
+        esc(i.label) + '</a>';
+    }).join('');
+
+    return '' +
+      '<header class="site-header">' +
+        '<div class="site-header__inner">' +
+          '<a class="site-header__brand" href="index.html" aria-label="' + esc(BRAND) + ' — Inicio">' +
+            '<span class="site-header__mark">H&amp;R</span>' +
+            '<span class="site-header__name">Hernández &amp; Romero</span>' +
+          '</a>' +
+          '<nav class="site-nav" aria-label="Navegación principal">' + links + '</nav>' +
+          '<div class="site-header__actions">' +
+            '<a class="site-header__cta" href="' + WHATSAPP + '" target="_blank" rel="noopener noreferrer">Consultar</a>' +
+            '<button type="button" class="site-header__toggle" aria-expanded="false" aria-controls="site-mobile-nav" aria-label="Abrir menú">' +
+              '<span></span><span></span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+        '<nav class="site-mobile-nav" id="site-mobile-nav" aria-label="Navegación móvil" hidden>' +
+          links +
+          '<a class="site-mobile-nav__cta" href="' + WHATSAPP + '" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>' +
+        '</nav>' +
+      '</header>';
+  }
+
+  /* ---------------- FOOTER ---------------- */
+  function buildFooter() {
+    var year  = new Date().getFullYear();
+    var links = NAV.map(function (i) {
+      return '<li><a href="' + i.href + '">' + esc(i.label) + '</a></li>';
+    }).join('');
+
+    return '' +
+      '<footer class="site-footer">' +
+        '<div class="site-footer__inner">' +
+          '<div class="site-footer__brand">' +
+            '<span class="site-footer__logo">H&amp;R</span>' +
+            '<p class="site-footer__tagline">Ropa y estilo para distintas formas de ser.</p>' +
+          '</div>' +
+          '<div class="site-footer__cols">' +
+            '<div class="site-footer__col"><h2>Navegación</h2><ul>' + links + '</ul></div>' +
+            '<div class="site-footer__col"><h2>Información</h2><ul>' +
+              '<li><a href="legal.html">Términos y condiciones</a></li>' +
+              '<li><a href="legal.html#privacidad">Privacidad</a></li>' +
+              '<li><a href="legal.html#compras">Política de compras</a></li>' +
+              '<li><a href="legal.html#cambios">Cambios y devoluciones</a></li>' +
+            '</ul></div>' +
+            '<div class="site-footer__col"><h2>Contacto</h2><ul>' +
+              '<li><a href="' + WHATSAPP + '" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>' +
+              '<li><a href="sedes.html">Sede central</a></li>' +
+              '<li><a href="tienda.html">Cómo comprar</a></li>' +
+            '</ul></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="site-footer__bottom">' +
+          '<span>© ' + year + ' ' + esc(BRAND) + '</span>' +
+          '<span>Hecho en El Salvador</span>' +
+        '</div>' +
+      '</footer>';
+  }
+
+  /* ---------------- CSS inyectado ---------------- */
+  function injectCSS() {
+    if (document.getElementById('hr-layouts-css')) return;
+
+    var css = `
+      /* ============ HEADER ============ */
+      .site-header {
+        position: relative;
+        z-index: 50;
+        background: #f3f0e9;
+        border-bottom: 1px solid rgba(36, 35, 31, 0.14);
+        font-family: "Inter", sans-serif;
+        color: #171715;
+      }
+      .site-header__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        width: min(92%, 1440px);
+        min-height: 78px;
+        margin-inline: auto;
+      }
+      .site-header__brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: inherit;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .site-header__mark {
+        font-family: "Bodoni Moda", serif;
+        font-size: 26px;
+        letter-spacing: -1px;
+        line-height: 1;
+      }
+      .site-header__name {
+        display: none;
+        font-family: "Bodoni Moda", serif;
+        font-size: 17px;
+      }
+      .site-nav {
+        display: none;
+        align-items: center;
+        gap: 28px;
+      }
+      .site-nav__link {
+        position: relative;
+        padding: 6px 0;
+        color: #171715;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1.2px;
+        text-decoration: none;
+        text-transform: uppercase;
+        opacity: 0.7;
+        transition: opacity 0.25s;
+      }
+      .site-nav__link:hover,
+      .site-nav__link.is-active { opacity: 1; }
+      .site-nav__link.is-active::after {
+        content: "";
+        position: absolute;
+        left: 0; right: 0; bottom: -2px;
+        height: 1px;
+        background: #b5a17d;
+      }
+      .site-header__actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .site-header__cta {
+        display: none;
+        align-items: center;
+        padding: 12px 22px;
+        border: 1px solid #171715;
+        background: #171715;
+        color: #f3f0e9;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 1.4px;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: 0.25s;
+      }
+      .site-header__cta:hover {
+        background: transparent;
+        color: #171715;
+      }
+      .site-header__toggle {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        width: 42px;
+        height: 42px;
+        padding: 0 10px;
+        border: 1px solid rgba(36, 35, 31, 0.14);
+        background: transparent;
+        cursor: pointer;
+      }
+      .site-header__toggle span {
+        display: block;
+        height: 1.5px;
+        background: #171715;
+        transition: 0.3s;
+      }
+      .site-header__toggle[aria-expanded="true"] span:nth-child(1) {
+        transform: translateY(3.75px) rotate(45deg);
+      }
+      .site-header__toggle[aria-expanded="true"] span:nth-child(2) {
+        transform: translateY(-3.75px) rotate(-45deg);
+      }
+      .site-mobile-nav {
+        display: flex;
+        flex-direction: column;
+        padding: 16px 4%;
+        border-top: 1px solid rgba(36, 35, 31, 0.14);
+        background: #f3f0e9;
+      }
+      .site-mobile-nav[hidden] { display: none; }
+      .site-mobile-nav .site-nav__link {
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(36, 35, 31, 0.14);
+        opacity: 1;
+      }
+      .site-mobile-nav .site-nav__link.is-active { color: #b5a17d; }
+      .site-mobile-nav .site-nav__link.is-active::after { display: none; }
+      .site-mobile-nav__cta {
+        margin-top: 16px;
+        padding: 14px 18px;
+        background: #171715;
+        color: #f3f0e9;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 1.4px;
+        text-align: center;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      /* ============ FOOTER (tu estilo original) ============ */
+      .site-footer {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border-top: 1px solid #e5e5e5;
+        font-family: "Inter", sans-serif;
+      }
+      .site-footer,
+      .site-footer *,
+      .site-footer p,
+      .site-footer h2,
+      .site-footer span,
+      .site-footer a {
+        color: #000000 !important;
+      }
+      .site-footer a {
+        text-decoration: none;
+        text-decoration-color: #000000;
+      }
+      .site-footer a:hover { color: #555555 !important; }
+      .site-footer__inner {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        width: min(92%, 1440px);
+        margin-inline: auto;
+        padding: 60px 0 45px;
+      }
+      .site-footer__logo {
+        display: inline-block;
+        font-family: "Bodoni Moda", serif;
+        font-size: 40px;
+        letter-spacing: -2px;
+      }
+      .site-footer__tagline {
+        margin: 16px 0 0;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+      .site-footer__cols {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .site-footer__col h2 {
+        margin: 0 0 16px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .site-footer__col ul {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .site-footer__col a { font-size: 12px; }
+      .site-footer__bottom {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        width: min(92%, 1440px);
+        margin-inline: auto;
+        padding: 22px 0 28px;
+        border-top: 1px solid #e5e5e5;
+        font-size: 11px;
+      }
+
+      @media (min-width: 640px) {
+        .site-header__name { display: inline; }
+        .site-footer__inner { grid-template-columns: 1fr 1.3fr; gap: 60px; padding: 80px 0 60px; }
+        .site-footer__cols  { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+      }
+      @media (min-width: 960px) {
+        .site-header__inner { min-height: 90px; }
+        .site-nav            { display: flex; }
+        .site-header__cta    { display: inline-flex; }
+        .site-header__toggle { display: none; }
+        .site-mobile-nav     { display: none !important; }
+      }
+    `;
+
+    var style = document.createElement('style');
+    style.id = 'hr-layouts-css';
+    style.textContent = css;
+    document.head.appendChild(style);
+  }
+
+  /* ---------------- Menú móvil ---------------- */
+  function initMobileMenu() {
+    var toggle = document.querySelector('.site-header__toggle');
+    var nav    = document.getElementById('site-mobile-nav');
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener('click', function () {
+      var open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      toggle.setAttribute('aria-label', open ? 'Abrir menú' : 'Cerrar menú');
+      nav.hidden = open;
+    });
+
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) {
+        toggle.setAttribute('aria-expanded', 'false');
+        nav.hidden = true;
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !nav.hidden) {
+        toggle.setAttribute('aria-expanded', 'false');
+        nav.hidden = true;
+        toggle.focus();
+      }
+    });
+  }
+
+  /* ---------------- Montaje ---------------- */
+  function mount() {
+    injectCSS();
+
+    var headerSlot = document.querySelector('[data-layout="header"]');
+    if (headerSlot) {
+      headerSlot.innerHTML = buildHeader();
+      initMobileMenu();
+    }
+
+    var footerSlot = document.querySelector('[data-layout="footer"]');
+    if (footerSlot) {
+      footerSlot.innerHTML = buildFooter();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
+})();
