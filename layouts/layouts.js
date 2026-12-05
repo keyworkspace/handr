@@ -2,6 +2,8 @@
    H&R · SISTEMA DE LAYOUTS
    Inyecta header/footer compartidos y su CSS.
    Logo: assets/logo.mp4 (único logo, sin texto).
+   Header y footer en blanco puro (#ffffff) para
+   integrar el video-logo sin recuadro.
    ===================================================== */
 (function () {
   'use strict';
@@ -116,12 +118,12 @@
     if (document.getElementById('hr-layouts-css')) return;
 
     var css = `
-      /* ============ HEADER ============ */
+      /* ============ HEADER (blanco puro) ============ */
       .site-header {
         position: relative;
         z-index: 50;
-        background: #f3f0e9;
-        border-bottom: 1px solid rgba(36, 35, 31, 0.14);
+        background: #ffffff;
+        border-bottom: 1px solid rgba(36, 35, 31, 0.08);
         font-family: "Inter", sans-serif;
         color: #171715;
       }
@@ -225,13 +227,13 @@
         display: flex;
         flex-direction: column;
         padding: 16px 4%;
-        border-top: 1px solid rgba(36, 35, 31, 0.14);
-        background: #f3f0e9;
+        border-top: 1px solid rgba(36, 35, 31, 0.08);
+        background: #ffffff;
       }
       .site-mobile-nav[hidden] { display: none; }
       .site-mobile-nav .site-nav__link {
         padding: 14px 0;
-        border-bottom: 1px solid rgba(36, 35, 31, 0.14);
+        border-bottom: 1px solid rgba(36, 35, 31, 0.08);
         opacity: 1;
       }
       .site-mobile-nav .site-nav__link.is-active { color: #b5a17d; }
@@ -249,7 +251,7 @@
         text-transform: uppercase;
       }
 
-      /* ============ FOOTER (blanco / negro) ============ */
+      /* ============ FOOTER (blanco puro / texto negro) ============ */
       .site-footer {
         background-color: #ffffff !important;
         color: #000000 !important;
