@@ -1,34 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Sobre nosotros | Hernández & Romero</title>
-
-  <meta
-    name="description"
-    content="Conoce la historia, identidad, filosofía y propósito de Hernández & Romero. Una marca de moda y personalización textil fundada en 2026."
-  >
-
+  <meta name="description" content="Conoce la historia, identidad, filosofía y propósito de Hernández & Romero. Una marca de moda y personalización textil fundada en 2026.">
   <meta name="theme-color" content="#f3f0e9">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  >
-
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 
   <style>
     /* =====================================================
        H&R · SOBRE NOSOTROS
        Estilos exclusivos de esta página.
-       Todos los selectores están aislados en .about-page.
     ===================================================== */
 
     .about-page {
@@ -41,6 +27,8 @@
       --about-muted: #5a5750;
       --about-gold: #b5a17d;
       --about-border: rgba(36, 35, 31, 0.14);
+      --serif: "Bodoni Moda", "Times New Roman", serif;
+      --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
 
       width: 100%;
       min-width: 0;
@@ -50,22 +38,10 @@
       font-family: var(--sans);
     }
 
-    .about-page *,
-    .about-page *::before,
-    .about-page *::after {
-      box-sizing: border-box;
-      min-width: 0;
-    }
+    .about-page *, .about-page *::before, .about-page *::after { box-sizing: border-box; min-width: 0; }
+    .about-page img { display: block; max-width: 100%; }
 
-    .about-page img {
-      display: block;
-      max-width: 100%;
-    }
-
-    .about-page .about-container {
-      width: min(90%, 1380px);
-      margin-inline: auto;
-    }
+    .about-page .about-container { width: min(90%, 1380px); margin-inline: auto; }
 
     .about-page .about-eyebrow {
       display: block;
@@ -79,28 +55,25 @@
       text-transform: uppercase;
     }
 
-    .about-page .about-heading {
-      margin: 0;
+    .about-page .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--about-black);
       color: var(--about-black);
-      font-family: var(--serif);
-      font-size: clamp(40px, 5.5vw, 68px);
-      font-weight: 400;
-      letter-spacing: -1.8px;
-      line-height: 1.05;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: border-color 0.25s ease;
     }
+    .about-page .text-link:hover { border-color: var(--about-gold); }
+    .about-page .text-link__arrow,
+    .about-page .text-link img { width: 16px; height: 16px; object-fit: contain; }
 
-    .about-page .about-copy {
-      color: var(--about-muted);
-      font-family: var(--sans);
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.9;
-    }
-
-    /* =====================================================
-       01. HERO EDITORIAL
-    ===================================================== */
-
+    /* 01. HERO */
     .about-page .about-hero {
       position: relative;
       display: flex;
@@ -112,45 +85,20 @@
       background: var(--about-cream);
       text-align: center;
     }
-
-    .about-page .about-hero::before {
+    .about-page .about-hero::before,
+    .about-page .about-hero::after {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      width: min(780px, 90vw);
-      height: min(780px, 90vw);
+      top: 50%; left: 50%;
       border: 1px solid rgba(181, 161, 125, 0.18);
       border-radius: 50%;
       content: "";
       transform: translate(-50%, -50%);
       pointer-events: none;
     }
-
-    .about-page .about-hero::after {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: min(590px, 72vw);
-      height: min(590px, 72vw);
-      border: 1px solid rgba(181, 161, 125, 0.13);
-      border-radius: 50%;
-      content: "";
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-    }
-
-    .about-page .about-hero-content {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 1050px;
-      margin-inline: auto;
-    }
-
-    .about-page .about-hero .about-eyebrow {
-      margin-bottom: 28px;
-    }
-
+    .about-page .about-hero::before { width: min(780px, 90vw); height: min(780px, 90vw); }
+    .about-page .about-hero::after  { width: min(590px, 72vw); height: min(590px, 72vw); border-color: rgba(181, 161, 125, 0.13); }
+    .about-page .about-hero-content { position: relative; z-index: 1; width: 100%; max-width: 1050px; margin-inline: auto; }
+    .about-page .about-hero .about-eyebrow { margin-bottom: 28px; }
     .about-page .about-hero-title {
       max-width: 1000px;
       margin: 0 auto;
@@ -161,12 +109,7 @@
       letter-spacing: -4px;
       line-height: 0.91;
     }
-
-    .about-page .about-hero-title em {
-      color: var(--about-gold);
-      font-weight: 400;
-    }
-
+    .about-page .about-hero-title em { color: var(--about-gold); font-weight: 400; }
     .about-page .about-hero-description {
       max-width: 590px;
       margin: 35px auto 0;
@@ -174,7 +117,6 @@
       font-size: 14px;
       line-height: 1.9;
     }
-
     .about-page .about-hero-bottom {
       display: flex;
       align-items: center;
@@ -187,38 +129,18 @@
       letter-spacing: 1.8px;
       text-transform: uppercase;
     }
+    .about-page .about-hero-line { width: 35px; height: 1px; background: var(--about-gold); }
 
-    .about-page .about-hero-line {
-      width: 35px;
-      height: 1px;
-      background: var(--about-gold);
-    }
-
-    /* =====================================================
-       02. INTRODUCCIÓN DE MARCA
-    ===================================================== */
-
-    .about-page .about-introduction {
-      padding: clamp(75px, 10vw, 125px) 0;
-      background: var(--about-black);
-      color: var(--about-cream);
-    }
-
+    /* 02. INTRODUCCIÓN */
+    .about-page .about-introduction { padding: clamp(75px, 10vw, 125px) 0; background: var(--about-black); color: var(--about-cream); }
     .about-page .about-introduction-grid {
       display: grid;
       grid-template-columns: 0.8fr 1.2fr;
       align-items: start;
       gap: clamp(40px, 8vw, 120px);
     }
-
-    .about-page .about-introduction-label {
-      padding-top: 10px;
-    }
-
-    .about-page .about-introduction-label .about-eyebrow {
-      color: var(--about-gold);
-    }
-
+    .about-page .about-introduction-label { padding-top: 10px; }
+    .about-page .about-introduction-label .about-eyebrow { color: var(--about-gold); }
     .about-page .about-introduction-label span:last-child {
       display: block;
       color: var(--about-gray);
@@ -226,11 +148,7 @@
       font-size: 24px;
       line-height: 1.4;
     }
-
-    .about-page .about-introduction-text {
-      max-width: 760px;
-    }
-
+    .about-page .about-introduction-text { max-width: 760px; }
     .about-page .about-introduction-text h2 {
       margin: 0;
       color: var(--about-cream);
@@ -240,7 +158,6 @@
       letter-spacing: -1.5px;
       line-height: 1.08;
     }
-
     .about-page .about-introduction-text p {
       max-width: 620px;
       margin: 28px 0 0;
@@ -249,33 +166,16 @@
       line-height: 1.95;
     }
 
-    /* =====================================================
-       03. NUESTRA HISTORIA
-    ===================================================== */
-
-    .about-page .about-story {
-      padding: clamp(85px, 10vw, 135px) 0;
-    }
-
+    /* 03. HISTORIA */
+    .about-page .about-story { padding: clamp(85px, 10vw, 135px) 0; }
     .about-page .about-story-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
       align-items: center;
       gap: clamp(45px, 8vw, 110px);
     }
-
-    .about-page .about-story-visual {
-      position: relative;
-      min-width: 0;
-    }
-
-    .about-page .about-story-image {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      background: var(--about-cream-dark);
-    }
-
+    .about-page .about-story-visual { position: relative; min-width: 0; }
+    .about-page .about-story-image { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--about-cream-dark); }
     .about-page .about-story-year {
       position: absolute;
       right: -20px;
@@ -292,11 +192,7 @@
       font-size: 33px;
       font-weight: 400;
     }
-
-    .about-page .about-story-copy {
-      min-width: 0;
-    }
-
+    .about-page .about-story-copy { min-width: 0; }
     .about-page .about-story-copy h2 {
       margin: 0;
       color: var(--about-black);
@@ -306,14 +202,7 @@
       letter-spacing: -1.8px;
       line-height: 1.02;
     }
-
-    .about-page .about-story-copy p {
-      margin: 23px 0 0;
-      color: var(--about-muted);
-      font-size: 14px;
-      line-height: 1.95;
-    }
-
+    .about-page .about-story-copy p { margin: 23px 0 0; color: var(--about-muted); font-size: 14px; line-height: 1.95; }
     .about-page .about-story-copy .about-story-highlight {
       margin-top: 30px;
       padding: 20px 0 20px 23px;
@@ -324,20 +213,9 @@
       line-height: 1.5;
     }
 
-    /* =====================================================
-       04. NUESTRA IDENTIDAD
-    ===================================================== */
-
-    .about-page .about-identity {
-      padding: clamp(75px, 9vw, 110px) 0;
-      background: var(--about-cream-dark);
-    }
-
-    .about-page .about-identity-heading {
-      max-width: 780px;
-      margin-bottom: 55px;
-    }
-
+    /* 04. IDENTIDAD */
+    .about-page .about-identity { padding: clamp(75px, 9vw, 110px) 0; background: var(--about-cream-dark); }
+    .about-page .about-identity-heading { max-width: 780px; margin-bottom: 55px; }
     .about-page .about-identity-heading h2 {
       margin: 0;
       color: var(--about-black);
@@ -347,74 +225,28 @@
       letter-spacing: -2px;
       line-height: 1.04;
     }
-
-    .about-page .about-identity-heading p {
-      max-width: 570px;
-      margin: 22px 0 0;
-      color: var(--about-muted);
-      font-size: 14px;
-      line-height: 1.9;
-    }
-
+    .about-page .about-identity-heading p { max-width: 570px; margin: 22px 0 0; color: var(--about-muted); font-size: 14px; line-height: 1.9; }
     .about-page .about-identity-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       border-top: 1px solid var(--about-border);
       border-bottom: 1px solid var(--about-border);
     }
+    .about-page .about-identity-item { padding: 32px 28px 35px 0; }
+    .about-page .about-identity-item + .about-identity-item { padding-left: 28px; border-left: 1px solid var(--about-border); }
+    .about-page .about-identity-number { display: block; margin-bottom: 30px; color: var(--about-gold); font-family: var(--serif); font-size: 24px; }
+    .about-page .about-identity-item h3 { margin: 0 0 13px; color: var(--about-black); font-family: var(--serif); font-size: 29px; font-weight: 400; }
+    .about-page .about-identity-item p { margin: 0; color: var(--about-muted); font-size: 13px; line-height: 1.85; }
 
-    .about-page .about-identity-item {
-      padding: 32px 28px 35px 0;
-    }
-
-    .about-page .about-identity-item + .about-identity-item {
-      padding-left: 28px;
-      border-left: 1px solid var(--about-border);
-    }
-
-    .about-page .about-identity-number {
-      display: block;
-      margin-bottom: 30px;
-      color: var(--about-gold);
-      font-family: var(--serif);
-      font-size: 24px;
-    }
-
-    .about-page .about-identity-item h3 {
-      margin: 0 0 13px;
-      color: var(--about-black);
-      font-family: var(--serif);
-      font-size: 29px;
-      font-weight: 400;
-    }
-
-    .about-page .about-identity-item p {
-      margin: 0;
-      color: var(--about-muted);
-      font-size: 13px;
-      line-height: 1.85;
-    }
-
-    /* =====================================================
-       05. FILOSOFÍA
-    ===================================================== */
-
+    /* 05. FILOSOFÍA */
     .about-page .about-philosophy {
       padding: clamp(90px, 11vw, 145px) 0;
       background: var(--about-black);
       color: var(--about-cream);
       text-align: center;
     }
-
-    .about-page .about-philosophy-inner {
-      max-width: 980px;
-      margin-inline: auto;
-    }
-
-    .about-page .about-philosophy .about-eyebrow {
-      color: var(--about-gold);
-    }
-
+    .about-page .about-philosophy-inner { max-width: 980px; margin-inline: auto; }
+    .about-page .about-philosophy .about-eyebrow { color: var(--about-gold); }
     .about-page .about-philosophy h2 {
       margin: 0;
       color: var(--about-cream);
@@ -424,33 +256,12 @@
       letter-spacing: -2px;
       line-height: 1.05;
     }
+    .about-page .about-philosophy h2 em { color: var(--about-gold); font-weight: 400; }
+    .about-page .about-philosophy p { max-width: 640px; margin: 28px auto 0; color: #c2bdb4; font-size: 14px; line-height: 1.95; }
 
-    .about-page .about-philosophy h2 em {
-      color: var(--about-gold);
-      font-weight: 400;
-    }
-
-    .about-page .about-philosophy p {
-      max-width: 640px;
-      margin: 28px auto 0;
-      color: #c2bdb4;
-      font-size: 14px;
-      line-height: 1.95;
-    }
-
-    /* =====================================================
-       06. MISIÓN Y VISIÓN
-    ===================================================== */
-
-    .about-page .about-mvv {
-      padding: clamp(85px, 10vw, 130px) 0;
-    }
-
-    .about-page .about-mvv-heading {
-      max-width: 720px;
-      margin-bottom: 55px;
-    }
-
+    /* 06. MISIÓN Y VISIÓN */
+    .about-page .about-mvv { padding: clamp(85px, 10vw, 130px) 0; }
+    .about-page .about-mvv-heading { max-width: 720px; margin-bottom: 55px; }
     .about-page .about-mvv-heading h2 {
       margin: 0;
       color: var(--about-black);
@@ -460,21 +271,8 @@
       letter-spacing: -1.8px;
       line-height: 1.05;
     }
-
-    .about-page .about-mvv-heading p {
-      max-width: 550px;
-      margin: 20px 0 0;
-      color: var(--about-muted);
-      font-size: 14px;
-      line-height: 1.85;
-    }
-
-    .about-page .about-mvv-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
+    .about-page .about-mvv-heading p { max-width: 550px; margin: 20px 0 0; color: var(--about-muted); font-size: 14px; line-height: 1.85; }
+    .about-page .about-mvv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .about-page .about-mvv-card {
       display: flex;
       flex-direction: column;
@@ -484,12 +282,7 @@
       border: 1px solid var(--about-border);
       background: transparent;
     }
-
-    .about-page .about-mvv-card-dark {
-      background: var(--about-black);
-      color: var(--about-cream);
-    }
-
+    .about-page .about-mvv-card-dark { background: var(--about-black); color: var(--about-cream); }
     .about-page .about-mvv-card-label {
       display: block;
       margin-bottom: 40px;
@@ -499,7 +292,6 @@
       letter-spacing: 2px;
       text-transform: uppercase;
     }
-
     .about-page .about-mvv-card h3 {
       margin: 0 0 18px;
       color: var(--about-black);
@@ -508,32 +300,12 @@
       font-weight: 400;
       letter-spacing: -1px;
     }
+    .about-page .about-mvv-card-dark h3 { color: var(--about-cream); }
+    .about-page .about-mvv-card p { max-width: 500px; margin: 0; color: var(--about-muted); font-size: 13px; line-height: 1.9; }
+    .about-page .about-mvv-card-dark p { color: #c2bdb4; }
 
-    .about-page .about-mvv-card-dark h3 {
-      color: var(--about-cream);
-    }
-
-    .about-page .about-mvv-card p {
-      max-width: 500px;
-      margin: 0;
-      color: var(--about-muted);
-      font-size: 13px;
-      line-height: 1.9;
-    }
-
-    .about-page .about-mvv-card-dark p {
-      color: #c2bdb4;
-    }
-
-    /* =====================================================
-       07. VALORES
-    ===================================================== */
-
-    .about-page .about-values {
-      padding: clamp(75px, 9vw, 110px) 0;
-      background: var(--about-cream-dark);
-    }
-
+    /* 07. VALORES */
+    .about-page .about-values { padding: clamp(75px, 9vw, 110px) 0; background: var(--about-cream-dark); }
     .about-page .about-values-heading {
       display: flex;
       align-items: flex-end;
@@ -541,7 +313,6 @@
       gap: 35px;
       margin-bottom: 50px;
     }
-
     .about-page .about-values-heading h2 {
       max-width: 600px;
       margin: 0;
@@ -552,68 +323,26 @@
       letter-spacing: -1.7px;
       line-height: 1.05;
     }
-
-    .about-page .about-values-heading p {
-      max-width: 340px;
-      margin: 0 0 5px;
-      color: var(--about-muted);
-      font-size: 13px;
-      line-height: 1.85;
-    }
-
+    .about-page .about-values-heading p { max-width: 340px; margin: 0 0 5px; color: var(--about-muted); font-size: 13px; line-height: 1.85; }
     .about-page .about-values-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       border-top: 1px solid var(--about-border);
     }
+    .about-page .about-value { padding: 27px 18px 15px 0; }
+    .about-page .about-value + .about-value { padding-left: 18px; border-left: 1px solid var(--about-border); }
+    .about-page .about-value-number { display: block; margin-bottom: 35px; color: var(--about-gold); font-family: var(--serif); font-size: 22px; }
+    .about-page .about-value h3 { margin: 0 0 12px; color: var(--about-black); font-family: var(--serif); font-size: 25px; font-weight: 400; }
+    .about-page .about-value p { margin: 0; color: var(--about-muted); font-size: 12px; line-height: 1.85; }
 
-    .about-page .about-value {
-      padding: 27px 18px 15px 0;
-    }
-
-    .about-page .about-value + .about-value {
-      padding-left: 18px;
-      border-left: 1px solid var(--about-border);
-    }
-
-    .about-page .about-value-number {
-      display: block;
-      margin-bottom: 35px;
-      color: var(--about-gold);
-      font-family: var(--serif);
-      font-size: 22px;
-    }
-
-    .about-page .about-value h3 {
-      margin: 0 0 12px;
-      color: var(--about-black);
-      font-family: var(--serif);
-      font-size: 25px;
-      font-weight: 400;
-    }
-
-    .about-page .about-value p {
-      margin: 0;
-      color: var(--about-muted);
-      font-size: 12px;
-      line-height: 1.85;
-    }
-
-    /* =====================================================
-       08. EQUIPO
-    ===================================================== */
-
-    .about-page .about-team {
-      padding: clamp(90px, 11vw, 145px) 0;
-    }
-
+    /* 08. EQUIPO */
+    .about-page .about-team { padding: clamp(90px, 11vw, 145px) 0; }
     .about-page .about-team-grid {
       display: grid;
       grid-template-columns: 0.85fr 1.15fr;
       align-items: center;
       gap: clamp(45px, 8vw, 110px);
     }
-
     .about-page .about-team-copy h2 {
       margin: 0;
       color: var(--about-black);
@@ -623,14 +352,7 @@
       letter-spacing: -1.8px;
       line-height: 1.02;
     }
-
-    .about-page .about-team-copy p {
-      margin: 23px 0 0;
-      color: var(--about-muted);
-      font-size: 14px;
-      line-height: 1.9;
-    }
-
+    .about-page .about-team-copy p { margin: 23px 0 0; color: var(--about-muted); font-size: 14px; line-height: 1.9; }
     .about-page .about-team-visual {
       position: relative;
       display: flex;
@@ -642,32 +364,19 @@
       background: var(--about-black);
       text-align: center;
     }
-
     .about-page .about-team-visual::before,
     .about-page .about-team-visual::after {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 300px;
-      height: 300px;
+      top: 50%; left: 50%;
       border: 1px solid rgba(181, 161, 125, 0.25);
       border-radius: 50%;
       content: "";
       transform: translate(-50%, -50%);
       pointer-events: none;
     }
-
-    .about-page .about-team-visual::after {
-      width: 420px;
-      height: 420px;
-      border-color: rgba(181, 161, 125, 0.15);
-    }
-
-    .about-page .about-team-visual-content {
-      position: relative;
-      z-index: 1;
-    }
-
+    .about-page .about-team-visual::before { width: 300px; height: 300px; }
+    .about-page .about-team-visual::after  { width: 420px; height: 420px; border-color: rgba(181, 161, 125, 0.15); }
+    .about-page .about-team-visual-content { position: relative; z-index: 1; }
     .about-page .about-team-visual small {
       display: block;
       margin-bottom: 18px;
@@ -677,7 +386,6 @@
       letter-spacing: 2px;
       text-transform: uppercase;
     }
-
     .about-page .about-team-visual strong {
       display: block;
       color: var(--about-cream);
@@ -687,7 +395,6 @@
       letter-spacing: -2px;
       line-height: 0.95;
     }
-
     .about-page .about-team-visual span {
       display: block;
       margin-top: 23px;
@@ -697,21 +404,9 @@
       text-transform: uppercase;
     }
 
-    /* =====================================================
-       09. CIERRE
-    ===================================================== */
-
-    .about-page .about-cta {
-      padding: clamp(85px, 11vw, 140px) 20px;
-      background: var(--about-cream-dark);
-      text-align: center;
-    }
-
-    .about-page .about-cta-inner {
-      max-width: 850px;
-      margin-inline: auto;
-    }
-
+    /* 09. CIERRE */
+    .about-page .about-cta { padding: clamp(85px, 11vw, 140px) 20px; background: var(--about-cream-dark); text-align: center; }
+    .about-page .about-cta-inner { max-width: 850px; margin-inline: auto; }
     .about-page .about-cta h2 {
       margin: 0;
       color: var(--about-black);
@@ -721,767 +416,288 @@
       letter-spacing: -2px;
       line-height: 1.03;
     }
+    .about-page .about-cta p { max-width: 560px; margin: 25px auto 0; color: var(--about-muted); font-size: 14px; line-height: 1.9; }
+    .about-page .about-cta .text-link { margin-top: 30px; }
 
-    .about-page .about-cta p {
-      max-width: 560px;
-      margin: 25px auto 0;
-      color: var(--about-muted);
-      font-size: 14px;
-      line-height: 1.9;
-    }
-
-    .about-page .about-cta .text-link {
-      margin-top: 30px;
-    }
-
-    /* =====================================================
-       10. RESPONSIVE
-    ===================================================== */
-
+    /* 10. RESPONSIVE */
     @media (max-width: 1000px) {
-      .about-page .about-values-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        row-gap: 25px;
-      }
-
-      .about-page .about-value:nth-child(4) {
-        padding-left: 0;
-        border-left: 0;
-      }
+      .about-page .about-values-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 25px; }
+      .about-page .about-value:nth-child(4) { padding-left: 0; border-left: 0; }
     }
-
     @media (max-width: 900px) {
-      .about-page .about-introduction-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
-      }
-
-      .about-page .about-story-grid {
-        gap: 45px;
-      }
-
-      .about-page .about-team-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-
-      .about-page .about-team-copy {
-        max-width: 700px;
-      }
+      .about-page .about-introduction-grid { grid-template-columns: 1fr; gap: 35px; }
+      .about-page .about-story-grid { gap: 45px; }
+      .about-page .about-team-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-page .about-team-copy { max-width: 700px; }
     }
-
     @media (max-width: 700px) {
-      .about-page .about-hero {
-        min-height: 610px;
-        padding: 85px 5%;
-      }
-
-      .about-page .about-hero-title {
-        font-size: clamp(57px, 12vw, 86px);
-        letter-spacing: -2.5px;
-      }
-
-      .about-page .about-story-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .about-page .about-story-visual {
-        max-width: 540px;
-      }
-
-      .about-page .about-story-image {
-        aspect-ratio: 5 / 4;
-      }
-
+      .about-page .about-hero { min-height: 610px; padding: 85px 5%; }
+      .about-page .about-hero-title { font-size: clamp(57px, 12vw, 86px); letter-spacing: -2.5px; }
+      .about-page .about-hero-description { font-size: 13px; }
+      .about-page .about-story-grid { grid-template-columns: 1fr; }
       .about-page .about-story-year {
-        right: -8px;
-        width: 95px;
-        height: 95px;
-        font-size: 28px;
+        right: 12px;
+        bottom: 12px;
+        width: 90px;
+        height: 90px;
+        font-size: 27px;
       }
-
-      .about-page .about-identity-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .about-page .about-identity-item {
-        padding: 25px 0;
-      }
-
+      .about-page .about-identity-grid { grid-template-columns: 1fr; }
+      .about-page .about-identity-item { padding: 24px 0; }
       .about-page .about-identity-item + .about-identity-item {
         padding-left: 0;
-        border-top: 1px solid var(--about-border);
         border-left: 0;
+        border-top: 1px solid var(--about-border);
       }
-
-      .about-page .about-identity-number {
-        margin-bottom: 15px;
-      }
-
-      .about-page .about-mvv-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .about-page .about-values-heading {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .about-page .about-values-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .about-page .about-value:nth-child(odd) {
+      .about-page .about-mvv-grid { grid-template-columns: 1fr; }
+      .about-page .about-values-heading { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .about-page .about-values-grid { grid-template-columns: 1fr; }
+      .about-page .about-value { padding: 22px 0; }
+      .about-page .about-value + .about-value {
         padding-left: 0;
         border-left: 0;
+        border-top: 1px solid var(--about-border);
       }
-
-      .about-page .about-value:nth-child(even) {
-        padding-left: 18px;
-        border-left: 1px solid var(--about-border);
-      }
-
-      .about-page .about-team-visual {
-        min-height: 330px;
-      }
+      .about-page .about-team-visual { min-height: 280px; padding: 30px; }
+      .about-page .about-team-visual strong { font-size: 46px; }
+      .about-page .about-cta h2 { font-size: clamp(43px, 10vw, 60px); }
     }
-
-    @media (max-width: 480px) {
-      .about-page .about-container {
-        width: 90%;
-      }
-
-      .about-page .about-hero {
-        min-height: 550px;
-      }
-
-      .about-page .about-hero-title {
-        font-size: clamp(50px, 13vw, 66px);
-        letter-spacing: -2px;
-      }
-
-      .about-page .about-hero-description {
-        font-size: 13px;
-      }
-
-      .about-page .about-heading,
-      .about-page .about-story-copy h2,
-      .about-page .about-identity-heading h2,
-      .about-page .about-mvv-heading h2,
-      .about-page .about-values-heading h2,
-      .about-page .about-team-copy h2 {
-        letter-spacing: -1px;
-      }
-
-      .about-page .about-introduction-text h2 {
-        font-size: 42px;
-      }
-
-      .about-page .about-philosophy h2 {
-        font-size: 45px;
-      }
-
-      .about-page .about-mvv-card {
-        min-height: 280px;
-        padding: 28px 24px;
-      }
-
-      .about-page .about-values-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .about-page .about-value,
-      .about-page .about-value:nth-child(even),
-      .about-page .about-value:nth-child(odd) {
-        padding: 24px 0;
-        border-bottom: 1px solid var(--about-border);
-        border-left: 0;
-      }
-
-      .about-page .about-value-number {
-        margin-bottom: 18px;
-      }
-
-      .about-page .about-team-visual {
-        min-height: 280px;
-        padding: 25px;
-      }
-
-      .about-page .about-team-visual strong {
-        font-size: 52px;
-      }
-
-      .about-page .about-cta h2 {
-        font-size: 47px;
-        letter-spacing: -1px;
-      }
+    @media (max-width: 420px) {
+      .about-page .about-hero-title { font-size: clamp(49px, 13vw, 68px); }
+      .about-page .about-story-year { width: 75px; height: 75px; font-size: 22px; }
+      .about-page .about-cta h2 { font-size: 40px; }
     }
-
     @media (prefers-reduced-motion: reduce) {
-      .about-page *,
-      .about-page *::before,
-      .about-page *::after {
+      .about-page *, .about-page *::before, .about-page *::after {
         scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 
-<body data-page="nosotros">
+<body data-page="sobre-nosotros">
 
-  <!-- HEADER COMPARTIDO -->
   <div data-layout="header"></div>
 
+  <main id="main-content" class="about-page">
 
-  <main class="about-page">
-
-    <!-- =================================================
-         01. HERO
-    ================================================== -->
-
+    <!-- 01 · HERO -->
     <section class="about-hero">
-
       <div class="about-hero-content">
-
-        <span class="about-eyebrow">
-          Hernández & Romero · Nuestra esencia
-        </span>
-
-        <h1 class="about-hero-title">
-          Vestimos ideas.<br>
-          <em>Creamos</em> posibilidades.
-        </h1>
-
+        <span class="about-eyebrow">H&amp;R · Sobre nosotros</span>
+        <h1 class="about-hero-title">Una marca que<br><em>viste identidades.</em></h1>
         <p class="about-hero-description">
-          Somos una marca que entiende la moda como una forma
-          de expresión. Creemos en las ideas, en la creatividad
-          y en la posibilidad de construir algo propio.
+          Hernández &amp; Romero es una propuesta de moda y personalización textil
+          fundada en 2026. Nacimos con la convicción de que la ropa forma parte
+          de la manera en que cada persona se presenta al mundo.
         </p>
-
         <div class="about-hero-bottom">
           <span class="about-hero-line"></span>
-          <span>Identidad · Estilo · Creatividad</span>
+          <span>Fundada en 2026 · El Salvador</span>
           <span class="about-hero-line"></span>
         </div>
-
       </div>
-
     </section>
 
-
-    <!-- =================================================
-         02. INTRODUCCIÓN
-    ================================================== -->
-
+    <!-- 02 · INTRODUCCIÓN -->
     <section class="about-introduction">
-
       <div class="about-container about-introduction-grid">
-
         <div class="about-introduction-label">
-
-          <span class="about-eyebrow">
-            Nuestra perspectiva
-          </span>
-
-          <span>
-            Más que una marca.<br>
-            Una forma de expresión.
-          </span>
-
+          <span class="about-eyebrow">H&amp;R · Nuestra identidad</span>
+          <span>Estilo, versatilidad y carácter.</span>
         </div>
-
         <div class="about-introduction-text">
-
-          <h2>
-            Cada idea tiene una identidad. Cada estilo, una historia.
-          </h2>
-
+          <h2>Ropa para distintas formas de ser.</h2>
           <p>
-            En Hernández & Romero creemos que la moda va más allá
-            de las tendencias. Es una manera de expresar quiénes
-            somos, explorar nuestra creatividad y dar forma a
-            nuestra propia identidad.
+            Creemos que vestir es un acto de expresión personal. Por eso reunimos
+            prendas que se adaptan a distintas preferencias, ocasiones y maneras
+            de combinar.
           </p>
-
           <p>
-            Nuestra propuesta reúne prendas y alternativas de
-            personalización textil para quienes buscan expresar
-            su estilo con personalidad.
+            Nuestro catálogo y nuestras opciones de personalización textil están
+            pensados para acompañarte en los distintos momentos de tu vida.
           </p>
-
         </div>
-
       </div>
-
     </section>
 
-
-    <!-- =================================================
-         03. HISTORIA
-    ================================================== -->
-
+    <!-- 03 · HISTORIA -->
     <section class="about-story">
-
       <div class="about-container about-story-grid">
-
         <div class="about-story-visual">
-
           <img
+            src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85"
+            alt="Selección editorial de moda de Hernández & Romero"
             class="about-story-image"
-            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1100&q=85"
-            alt="Espacio de moda y exhibición de prendas"
             loading="lazy"
           >
-
-          <div class="about-story-year">
-            2026
-          </div>
-
+          <span class="about-story-year">2026</span>
         </div>
-
-
         <div class="about-story-copy">
-
-          <span class="about-eyebrow">
-            El comienzo · 2026
-          </span>
-
-          <h2>
-            Una idea.<br>
-            Dos hermanos.<br>
-            Grandes sueños.
-          </h2>
-
+          <span class="about-eyebrow">H&amp;R · Nuestra historia</span>
+          <h2>Un proyecto que nace del estilo.</h2>
           <p>
-            Hernández & Romero nació en 2026, impulsada por dos
-            hermanos con grandes sueños, metas y objetivos.
-            Lo que comenzó como una idea tomó forma con la
-            decisión de construir una marca con identidad propia.
+            Hernández &amp; Romero nace en 2026 con una idea sencilla: ofrecer
+            moda versátil que permita a cada persona expresar su identidad a
+            través de la ropa.
           </p>
-
           <p>
-            Desde el inicio, nuestra intención ha sido desarrollar
-            una propuesta que conecte la moda con la expresión
-            personal y que abra espacio a nuevas posibilidades
-            a través de la personalización textil.
+            Desde el inicio nos propusimos construir una propuesta cercana,
+            sin intermediarios innecesarios, con atención directa y un catálogo
+            en constante evolución.
           </p>
-
-          <p>
-            Somos una marca en construcción, con una visión clara:
-            seguir creciendo, evolucionando y desafiando lo común.
-          </p>
-
-          <div class="about-story-highlight">
-            Los grandes proyectos comienzan con una idea y la
-            determinación de hacerla realidad.
-          </div>
-
+          <p class="about-story-highlight">"Cada elección habla de una identidad."</p>
         </div>
-
       </div>
-
     </section>
 
-
-    <!-- =================================================
-         04. IDENTIDAD
-    ================================================== -->
-
+    <!-- 04 · IDENTIDAD -->
     <section class="about-identity">
-
       <div class="about-container">
-
         <div class="about-identity-heading">
-
-          <span class="about-eyebrow">
-            Nuestra identidad
-          </span>
-
-          <h2>
-            Una propuesta que se construye desde la autenticidad.
-          </h2>
-
-          <p>
-            Nuestra identidad se expresa en la manera en que
-            entendemos el estilo, la creatividad y las posibilidades
-            que ofrece la personalización textil.
-          </p>
-
+          <span class="about-eyebrow">H&amp;R · Lo que nos define</span>
+          <h2>Una marca de ropa.<br>Una identidad propia.</h2>
+          <p>Estos son los tres pilares sobre los que construimos nuestra propuesta de moda.</p>
         </div>
-
-
         <div class="about-identity-grid">
-
           <article class="about-identity-item">
-
             <span class="about-identity-number">01</span>
-
-            <h3>Moda</h3>
-
-            <p>
-              Una selección de prendas pensada para distintas
-              edades, estilos y formas de expresión.
-            </p>
-
+            <h3>Versatilidad</h3>
+            <p>Prendas pensadas para adaptarse a distintos momentos, estilos y combinaciones.</p>
           </article>
-
-
           <article class="about-identity-item">
-
             <span class="about-identity-number">02</span>
-
             <h3>Personalización</h3>
-
-            <p>
-              Sublimación de camisas y uniformes con logotipo
-              para negocios que desean incorporar su identidad
-              a sus prendas.
-            </p>
-
+            <p>Sublimación textil aplicada a camisas, uniformes y proyectos con identidad propia.</p>
           </article>
-
-
           <article class="about-identity-item">
-
             <span class="about-identity-number">03</span>
-
-            <h3>Creatividad</h3>
-
-            <p>
-              Una mentalidad abierta a las ideas, las nuevas
-              propuestas y las oportunidades de hacer las cosas
-              de una manera diferente.
-            </p>
-
+            <h3>Atención directa</h3>
+            <p>Consulta de disponibilidad, tallas y precios a través de nuestros canales oficiales.</p>
           </article>
-
         </div>
-
       </div>
-
     </section>
 
-
-    <!-- =================================================
-         05. FILOSOFÍA
-    ================================================== -->
-
+    <!-- 05 · FILOSOFÍA -->
     <section class="about-philosophy">
-
       <div class="about-container about-philosophy-inner">
-
-        <span class="about-eyebrow">
-          Nuestra filosofía
-        </span>
-
-        <h2>
-          No buscamos seguir lo común.
-          Buscamos <em>crear nuestra propia dirección.</em>
-        </h2>
-
+        <span class="about-eyebrow">H&amp;R · Filosofía</span>
+        <h2>No seguimos una sola forma de entender <em>la moda.</em></h2>
         <p>
-          Creemos en el valor de tener una identidad propia,
-          en atrevernos a explorar nuevas ideas y en trabajar
-          con determinación para convertirlas en posibilidades.
-          Esa es la mentalidad que impulsa a Hernández & Romero.
+          Nos interesa la versatilidad: prendas que puedan adaptarse a distintos
+          momentos y que cada persona pueda hacer suyas.
         </p>
-
       </div>
-
     </section>
 
-
-    <!-- =================================================
-         06. MISIÓN Y VISIÓN
-    ================================================== -->
-
+    <!-- 06 · MISIÓN Y VISIÓN -->
     <section class="about-mvv">
-
       <div class="about-container">
-
         <div class="about-mvv-heading">
-
-          <span class="about-eyebrow">
-            Nuestro propósito
-          </span>
-
-          <h2>
-            Lo que nos mueve y hacia dónde vamos.
-          </h2>
-
-          <p>
-            Nuestra dirección se construye a partir de un propósito
-            claro y una visión de crecimiento que orienta cada
-            etapa de H&R.
-          </p>
-
+          <span class="about-eyebrow">H&amp;R · Propósito</span>
+          <h2>Hacia dónde vamos.</h2>
+          <p>Estos son los principios que orientan nuestras decisiones y nuestro crecimiento.</p>
         </div>
-
-
         <div class="about-mvv-grid">
-
           <article class="about-mvv-card">
-
-            <div>
-              <span class="about-mvv-card-label">
-                Nuestra razón de ser
-              </span>
-
-              <h3>Misión</h3>
-            </div>
-
+            <span class="about-mvv-card-label">01 · Misión</span>
+            <h3>Vestir identidades.</h3>
             <p>
-              Desarrollar una propuesta de moda y personalización
-              textil que permita expresar identidades, conectar
-              con distintos estilos y ofrecer alternativas con
-              personalidad, creatividad y compromiso.
+              Ofrecer prendas versátiles y opciones de personalización textil
+              que permitan a cada persona expresar su identidad a través del estilo.
             </p>
-
           </article>
-
-
           <article class="about-mvv-card about-mvv-card-dark">
-
-            <div>
-              <span class="about-mvv-card-label">
-                Nuestra aspiración
-              </span>
-
-              <h3>Visión</h3>
-            </div>
-
+            <span class="about-mvv-card-label">02 · Visión</span>
+            <h3>Una marca cercana.</h3>
             <p>
-              Consolidarnos como una marca reconocida por su
-              identidad, propuesta de estilo y capacidad de
-              innovación, expandiendo nuestra presencia y
-              construyendo una comunidad que encuentre en H&R
-              una forma propia de expresión.
+              Consolidarnos como una referencia de moda en El Salvador, reconocida
+              por la versatilidad de sus propuestas y la calidad de su atención.
             </p>
-
           </article>
-
         </div>
-
       </div>
-
     </section>
 
-
-    <!-- =================================================
-         07. VALORES
-    ================================================== -->
-
+    <!-- 07 · VALORES -->
     <section class="about-values">
-
       <div class="about-container">
-
         <div class="about-values-heading">
-
-          <div>
-            <span class="about-eyebrow">
-              Lo que nos define
-            </span>
-
-            <h2>
-              Nuestros valores.
-            </h2>
-          </div>
-
-          <p>
-            Son los principios que orientan nuestra manera
-            de trabajar, crear y construir el futuro de la marca.
-          </p>
-
+          <h2>Los valores que nos acompañan.</h2>
+          <p>Estos principios orientan la manera en que construimos nuestra marca día a día.</p>
         </div>
-
-
         <div class="about-values-grid">
-
           <article class="about-value">
-
             <span class="about-value-number">01</span>
-
-            <h3>Autenticidad</h3>
-
-            <p>
-              Actuar con identidad propia y respetar la
-              individualidad de cada persona.
-            </p>
-
+            <h3>Estilo</h3>
+            <p>La ropa como forma de expresión personal.</p>
           </article>
-
-
           <article class="about-value">
-
             <span class="about-value-number">02</span>
-
-            <h3>Creatividad</h3>
-
-            <p>
-              Transformar ideas en propuestas con personalidad
-              y nuevas posibilidades.
-            </p>
-
+            <h3>Versatilidad</h3>
+            <p>Prendas que se adaptan a distintos momentos.</p>
           </article>
-
-
           <article class="about-value">
-
             <span class="about-value-number">03</span>
-
-            <h3>Compromiso</h3>
-
-            <p>
-              Trabajar con responsabilidad, constancia
-              y determinación.
-            </p>
-
+            <h3>Cercanía</h3>
+            <p>Atención directa y personalizada.</p>
           </article>
-
-
           <article class="about-value">
-
             <span class="about-value-number">04</span>
-
-            <h3>Excelencia</h3>
-
-            <p>
-              Cuidar la presentación, los detalles y la
-              experiencia de nuestra comunidad.
-            </p>
-
+            <h3>Calidad</h3>
+            <p>Cuidado en cada detalle de la propuesta.</p>
           </article>
-
-
           <article class="about-value">
-
             <span class="about-value-number">05</span>
-
-            <h3>Innovación</h3>
-
-            <p>
-              Explorar nuevas posibilidades y evolucionar
-              junto al mundo de la moda.
-            </p>
-
+            <h3>Identidad</h3>
+            <p>Cada persona tiene su propia forma de vestir.</p>
           </article>
-
         </div>
-
       </div>
-
     </section>
 
-
-    <!-- =================================================
-         08. EQUIPO
-    ================================================== -->
-
+    <!-- 08 · EQUIPO -->
     <section class="about-team">
-
       <div class="about-container about-team-grid">
-
         <div class="about-team-copy">
-
-          <span class="about-eyebrow">
-            Las personas detrás de H&R
-          </span>
-
-          <h2>
-            Grandes ideas necesitan grandes personas.
-          </h2>
-
+          <span class="about-eyebrow">H&amp;R · Equipo</span>
+          <h2>Un equipo detrás de cada propuesta.</h2>
           <p>
-            Hernández & Romero nació de la iniciativa de dos
-            hermanos y continúa construyéndose con el esfuerzo
-            de un equipo que comparte una misma mentalidad.
+            Detrás de Hernández &amp; Romero hay un equipo comprometido con la moda,
+            la personalización textil y la atención cercana. Cada consulta, cada pedido
+            y cada proyecto personalizado pasa por nuestras manos.
           </p>
-
-          <p>
-            Nos identificamos como un equipo de allrockstars:
-            personas que desafían lo común, creen en las ideas
-            y trabajan para convertir los objetivos en realidad.
-          </p>
-
         </div>
-
-
         <div class="about-team-visual">
-
           <div class="about-team-visual-content">
-
-            <small>Hernández & Romero</small>
-
-            <strong>
-              All-rockstars.
-            </strong>
-
-            <strong>
-              One vision.
-            </strong>
-
-            <span>One team · One direction</span>
-
+            <small>Hernández &amp; Romero</small>
+            <strong>H&amp;R</strong>
+            <span>Moda · Estilo · Identidad</span>
           </div>
-
         </div>
-
       </div>
-
     </section>
 
-
-    <!-- =================================================
-         09. CIERRE
-    ================================================== -->
-
+    <!-- 09 · CIERRE -->
     <section class="about-cta">
-
-      <div class="about-container about-cta-inner">
-
-        <span class="about-eyebrow">
-          Descubre H&R
-        </span>
-
-        <h2>
-          Tu estilo también cuenta una historia.
-        </h2>
-
-        <p>
-          Explora nuestra propuesta de moda y personalización
-          textil. Encuentra nuevas posibilidades para expresar
-          tu identidad.
-        </p>
-
+      <div class="about-cta-inner">
+        <span class="about-eyebrow">Hernández &amp; Romero</span>
+        <h2>Explora lo que somos.<br>Encuentra lo que vistes.</h2>
+        <p>Descubre nuestra propuesta de moda y personalización textil.</p>
         <a class="text-link" href="catalogo.html">
-
-          Descubre nuestra propuesta
-
-          <img
-            class="text-link__arrow"
-            src="assets/flechasinfondo.svg"
-            alt=""
-            aria-hidden="true"
-          >
-
+          Explorar catálogo
+          <img class="text-link__arrow" src="assets/flechasinfondo.svg" alt="" aria-hidden="true">
         </a>
-
       </div>
-
     </section>
 
   </main>
 
-
-  <!-- FOOTER COMPARTIDO -->
   <div data-layout="footer"></div>
 
-
-  <!-- SISTEMA DE LAYOUTS -->
-  <script src="layouts/layouts.js"></script>
+  <script src="layouts/layouts.js" defer></script>
 
 </body>
 </html>
