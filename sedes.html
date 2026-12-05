@@ -34,7 +34,7 @@
     .locations-page *, .locations-page *::before, .locations-page *::after { box-sizing: border-box; }
     .locations-page .locations-container { width: min(90%, 1380px); margin-inline: auto; }
 
-    /* Fallbacks para clases que dependen de styles.css */
+    /* Fallbacks de clases compartidas */
     .locations-page .eyebrow {
       display: inline-block;
       margin: 0 0 18px;
@@ -61,11 +61,14 @@
     .locations-page .text-link:hover { border-color: var(--hr-gold); }
     .locations-page .text-link__arrow { width: 16px; height: 16px; object-fit: contain; }
 
-    /* INTRO */
-    .locations-page .page-intro { padding: clamp(85px, 10vw, 135px) 0 clamp(60px, 7vw, 90px); }
+    /* INTRO CENTRADA */
+    .locations-page .page-intro {
+      padding: clamp(85px, 10vw, 135px) 0 clamp(60px, 7vw, 90px);
+      text-align: center;
+    }
     .locations-page .page-title {
       max-width: 1000px;
-      margin: 0;
+      margin: 0 auto;
       font-family: var(--serif);
       font-size: clamp(46px, 7vw, 96px);
       font-weight: 400;
@@ -74,7 +77,7 @@
     }
     .locations-page .page-description {
       max-width: 650px;
-      margin: 28px 0 0;
+      margin: 28px auto 0;
       color: var(--hr-muted);
       font-size: 14px;
       line-height: 1.9;
