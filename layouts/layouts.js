@@ -1,7 +1,7 @@
 /* =====================================================
    H&R · SISTEMA DE LAYOUTS
    Inyecta header/footer compartidos y su CSS.
-   Este archivo debe ser JavaScript, no CSS.
+   Logo: assets/logo.mp4 (único logo, sin texto).
    ===================================================== */
 (function () {
   'use strict';
@@ -19,6 +19,9 @@
     { page: 'legal',          href: 'legal.html',          label: 'Legal'     }
   ];
 
+  var prefersReducedMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -29,10 +32,18 @@
     return (document.body && document.body.getAttribute('data-page')) || '';
   }
 
+  function buildLogoVideo(className) {
+    return '<video class="' + className + '"' +
+      ' src="assets/logo.mp4"' +
+      ' muted loop playsinline preload="metadata"' +
+      ' aria-hidden="true"' +
+      (prefersReducedMotion ? '' : ' autoplay') +
+      '></video>';
+  }
+
   /* ---------------- HEADER ---------------- */
   function buildHeader() {
     var current = activePage();
-
     var links = NAV.map(function (i) {
       var active = i.page === current;
       return '<a class="site-nav__link' + (active ? ' is-active' : '') + '"' +
@@ -45,8 +56,7 @@
       '<header class="site-header">' +
         '<div class="site-header__inner">' +
           '<a class="site-header__brand" href="index.html" aria-label="' + esc(BRAND) + ' — Inicio">' +
-            '<span class="site-header__mark">H&amp;R</span>' +
-            '<span class="site-header__name">Hernández &amp; Romero</span>' +
+            buildLogoVideo('site-header__logo') +
           '</a>' +
           '<nav class="site-nav" aria-label="Navegación principal">' + links + '</nav>' +
           '<div class="site-header__actions">' +
@@ -74,7 +84,9 @@
       '<footer class="site-footer">' +
         '<div class="site-footer__inner">' +
           '<div class="site-footer__brand">' +
-            '<span class="site-footer__logo">H&amp;R</span>' +
+            '<a class="site-footer__brand-link" href="index.html" aria-label="' + esc(BRAND) + ' — Inicio">' +
+              buildLogoVideo('site-footer__logo') +
+            '</a>' +
             '<p class="site-footer__tagline">Ropa y estilo para distintas formas de ser.</p>' +
           '</div>' +
           '<div class="site-footer__cols">' +
@@ -123,23 +135,18 @@
         margin-inline: auto;
       }
       .site-header__brand {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 12px;
         color: inherit;
         text-decoration: none;
-        white-space: nowrap;
       }
-      .site-header__mark {
-        font-family: "Bodoni Moda", serif;
-        font-size: 26px;
-        letter-spacing: -1px;
-        line-height: 1;
-      }
-      .site-header__name {
-        display: none;
-        font-family: "Bodoni Moda", serif;
-        font-size: 17px;
+      .site-header__logo {
+        display: block;
+        height: 40px;
+        width: auto;
+        max-width: 180px;
+        object-fit: contain;
+        object-position: left center;
       }
       .site-nav {
         display: none;
@@ -242,7 +249,7 @@
         text-transform: uppercase;
       }
 
-      /* ============ FOOTER (tu estilo original) ============ */
+      /* ============ FOOTER (blanco / negro) ============ */
       .site-footer {
         background-color: #ffffff !important;
         color: #000000 !important;
@@ -270,11 +277,17 @@
         margin-inline: auto;
         padding: 60px 0 45px;
       }
-      .site-footer__logo {
+      .site-footer__brand-link {
         display: inline-block;
-        font-family: "Bodoni Moda", serif;
-        font-size: 40px;
-        letter-spacing: -2px;
+        text-decoration: none;
+      }
+      .site-footer__logo {
+        display: block;
+        height: 90px;
+        width: auto;
+        max-width: 260px;
+        object-fit: contain;
+        object-position: left center;
       }
       .site-footer__tagline {
         margin: 16px 0 0;
@@ -315,12 +328,13 @@
       }
 
       @media (min-width: 640px) {
-        .site-header__name { display: inline; }
         .site-footer__inner { grid-template-columns: 1fr 1.3fr; gap: 60px; padding: 80px 0 60px; }
         .site-footer__cols  { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .site-footer__logo  { height: 110px; }
       }
       @media (min-width: 960px) {
         .site-header__inner { min-height: 90px; }
+        .site-header__logo  { height: 52px; max-width: 220px; }
         .site-nav            { display: flex; }
         .site-header__cta    { display: inline-flex; }
         .site-header__toggle { display: none; }
